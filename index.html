@@ -198,7 +198,7 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .yp.closed .ctl .chev{transform:rotate(180deg)}.yp .rows{overflow:hidden;transition:max-height .45s cubic-bezier(.2,.9,.25,1)}.yp.closed .rows{max-height:0!important}
 .yr{display:grid;grid-template-columns:minmax(0,1fr) 92px 96px;gap:8px;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid #2c2f35;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .yr:last-child{border-bottom:0}.yr:active{background:#22252a}.yr b{display:block;font-size:18px;font-weight:700}.yr small{display:block;font-size:15px;color:#a9adb5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
-.yr .r{text-align:right;font-variant-numeric:tabular-nums}.yr .r i{display:block;font-style:normal;font-size:18px;font-weight:600}.yr .r em{display:inline-block;margin-top:6px;font-style:normal;font-size:16px;font-weight:500;color:#fff;border-radius:4px;padding:3px 8px;min-width:84px;text-align:right;font-size:15px}
+.yr .r{text-align:right;font-variant-numeric:tabular-nums}.yr .r i{display:block;font-style:normal;font-size:15px;font-weight:600}.yr .r em{display:inline-block;margin-top:6px;font-style:normal;font-size:16px;font-weight:500;color:#fff;border-radius:4px;padding:3px 8px;min-width:84px;text-align:right;font-size:15px}
 .yr svg{width:92px;height:44px;display:block}.yp .ft{display:flex;justify-content:flex-end;padding:12px 0 10px;border-top:1px solid #2c2f35}.yp .ft button{background:none;border:0;font:inherit;font-size:17px;font-weight:600;color:#3b82f6;display:flex;align-items:center;gap:8px;cursor:pointer}
 .fnote{font-size:12px;color:var(--fs);margin-top:14px;line-height:1.5}
 svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -551,11 +551,11 @@ const pct1=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%";
 function farmSeason(){const H=Object.keys(D).filter(t=>D[t].sh);let val=0,day=0;H.forEach(t=>{const d=D[t];val+=d.sh*d.now;day+=d.sh*(d.now-d.fri)});
   $("fliveTx").textContent=`Live · ${H.length} buildings · ${nis(val)}`;
   const now=Date.now(),key="ticks:"+new Date().toDateString();let TK={};try{TK=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
-  H.forEach(t=>{const d=D[t];if(!d.live)return;const a=TK[t]=TK[t]||[];if(!a.length||a[a.length-1][1]!==d.now){a.push([now,d.now]);if(a.length>400)a.shift()}});
+  H.forEach(t=>{const d=D[t];if(!d.live)return;const a=TK[t]=TK[t]||[];if(!a.length||now-a[a.length-1][0]>5000){a.push([now,d.now]);if(a.length>3000)a.shift()}});
   try{localStorage.setItem(key,JSON.stringify(TK))}catch(e){}
   H.sort((a,b)=>D[b].sh*D[b].now-D[a].sh*D[a].now);
   const f2=v=>(v<0?"-":"")+Math.abs(v*FX).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),up=day>=0,G="#3fa36d",R="#e5484d",tc=c=>c?"#3fa36d":"#e5484d";
-  const sp=t=>{const d=D[t],pts=[[0,d.fri]].concat((TK[t]||[]).map((p,k)=>[k+1,p[1]]));if(pts.length<3)pts.push([1,(d.fri+d.now)/2],[2,d.now]);
+  const sp=t=>{const d=D[t],tk=(TK[t]||[]).concat(d.live?[[now,d.now]]:[]),t0=tk.length?tk[0][0]:now,pts=tk.map(p=>[p[0]-t0,p[1]]);if(pts.length<2)pts.unshift([-1,pts.length?pts[0][1]:d.fri]),pts.length<2&&pts.push([0,d.now]);if(pts[0][0]<0)pts.forEach(p=>p[0]+=1);
     const ys=pts.map(p=>p[1]).concat(d.fri),lo=Math.min(...ys),hi=Math.max(...ys),n=pts[pts.length-1][0]||1,X=x=>2+x/n*112,Y=y=>4+(hi-y)/((hi-lo)||1)*34,c=d.now>=d.fri?G:R,id="g"+t;
     const line=pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
     return `<svg viewBox="0 0 118 44"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity=".05"/></linearGradient></defs>
