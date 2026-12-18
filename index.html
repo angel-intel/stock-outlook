@@ -202,7 +202,7 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;strok
       <div class="fhead"><span class="flogo"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M3 21h18M5 21V7l6-3v17M11 21V9l8 3v9M8 9v.01M8 12v.01M8 15v.01M15 14v.01M15 17v.01"/></svg></span><b>STOCK CITY</b><button class="qbtn" data-help aria-label="What do the colors mean?" style="margin-left:auto;background:#0b1610;color:#4ade80">?</button></div>
       <div class="frow"><span class="fpill" style="color:#e8fff0">My portfolio · 9 buildings</span><button class="fpill" id="fhpill" style="font:inherit;font-size:12px;font-weight:600;cursor:pointer"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span id="fhtx">Add live prices</span></button><span class="fav"><i>EE</i><span>Eitan</span></span></div>
       <div class="ftabs" role="tablist"><button data-v="farm" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>City</button><button data-v="list" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M4 19V9m6 10V5m6 14v-7m4 7H3"/></svg>Holdings</button><button data-v="ideas" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Ideas</button></div>
-      <div class="fstage"><div id="farmCanvas"></div><div id="flabels"></div><button class="fdemo" id="fdemo" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>Preview −10 → +10</button><div class="fhint" id="fhint">Tap a building to inspect it</div>
+      <div class="fstage"><div id="farmCanvas"></div><div id="flabels"></div>
         <div class="fmodes"><button data-m="3d" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button data-m="orbit" aria-pressed="false">Orbit</button><button data-m="2d" aria-pressed="false">2D map</button></div>
         <div class="flive"><i></i><span id="fliveTx"></span></div></div>
       <div class="fcard" id="fseason"></div>
@@ -553,7 +553,7 @@ function scanDraw(cv,dc){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devic
   if(hp<0){const t=-hp,R=Math.sqrt(t)*h*.75;g.filter="blur(6px)";const cols=t<.4?["#e6d36a"]:t<.75?["#e6a23a","#c9733a"]:["#2a1a10","#ff5a1f","#ffb02e"];
     for(let k=0;k<18;k++){g.fillStyle=cols[k%cols.length];g.beginPath();g.arc(w*.6+Math.sin(k*2.1)*R*(1+t),h*.45+Math.cos(k*1.7)*R*.45,R*.5,0,7);g.fill()}g.filter="none"}
   if(hp>0){for(let k=0;k<Math.round(hp*40);k++){g.fillStyle="rgba(240,255,190,.8)";g.fillRect((k*53.7)%w,(k*31.3)%(h-14),2,2)}}}
-window.FARMUI={field(t,dc,st,crop){const el=$("ffield");$("fhint").style.opacity=t?0:1;
+window.FARMUI={field(t,dc,st,crop){const el=$("ffield");
   if(!t){el.classList.add("out");setTimeout(()=>{if(el.classList.contains("out"))el.hidden=true},300);return}
   const d=D[t],v=d.sh*d.now,g=v-d.sh*d.avg,[w,wc]=verdict(d.day.sc);el.hidden=false;el.classList.add("out");
   el.innerHTML=`<div class="hd"><b>${t} <span style="font-weight:500;color:#8fb59c;font-size:14px">${crop||""}</span></b><span class="fbadge" style="background:${st[1]}22;color:${st[1]}"><svg class="ic" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/></svg>${st[0]}</span></div>
@@ -756,28 +756,33 @@ function setPlants(f,grow,T){if(f.bld){const g=grow?Math.max(0,Math.min(1,grow({
 let demo=false;
 window.FARMDEMO=()=>{demo=!demo;const vals=[-11,-8,-6,-4,-2,.5,4,8,11];held.forEach((t,i)=>{const f=buildField(i,t,demo?vals[i]:health(t));setPlants(f,null,0)});renderLabels();
   if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}return demo};
-/* trees */
-const treeG=new THREE.IcosahedronGeometry(.75,0),trunkG=new THREE.CylinderGeometry(.08,.1,.5,5),treeM=M(0x1d5a2b),treeM2=M(0x2a6b35),trunkM=M(0x3b2a1a);
-const tr=rng("trees");
-function tree(x,z,k=1){const s=(.7+tr()*.6)*k;add(trunkG,trunkM,x,.25,z);const m=add(treeG,tr()<.5?treeM:treeM2,x,.55+.6*s,z);m.scale.setScalar(s)}
-for(let x=-9.2;x<=9.2;x+=1.3){tree(x+(tr()-.5)*.4,10.3+(tr()-.5)*.2,.38);if(Math.abs(x)>3)tree(x+(tr()-.5)*.4,-11.4+(tr()-.5)*.3)}
-for(let z=-10.6;z<=9.6;z+=1.3){const k=z>2?.45:1;tree(-9.3+(tr()-.5)*.3,z+(tr()-.5)*.4,k);tree(9.3+(tr()-.5)*.3,z+(tr()-.5)*.4,k)}
-/* back buildings */
-add(new THREE.BoxGeometry(3.4,1.5,2.2),M(0x17211c),0,.75,-8.6);add(new THREE.BoxGeometry(3.6,.25,2.4),M(0x0f1713),0,1.6,-8.6);
-const winM=new THREE.MeshStandardMaterial({color:0x2a6,emissive:0x3dff85,emissiveIntensity:.8});
-for(let k=0;k<4;k++)add(new THREE.BoxGeometry(.5,.55,.05),winM,-.9+k*.6,.75,-7.48,false,false);
-const holo=new THREE.Group();scene.add(holo);holo.position.set(0,4.6,-8.6);
-const holoM=new THREE.MeshStandardMaterial({color:0x9dffc4,emissive:0x6dffa8,emissiveIntensity:.45,transparent:true,opacity:.4});
-holo.add(new THREE.Mesh(new THREE.BoxGeometry(2.4,1.5,.12),holoM));
-const beam=new THREE.Mesh(new THREE.ConeGeometry(1.1,2.6,24,1,true),new THREE.MeshBasicMaterial({color:0x6dffa8,transparent:true,opacity:.05,side:THREE.DoubleSide,depthWrite:false}));beam.position.set(0,3.1,-8.6);scene.add(beam);
-add(new THREE.BoxGeometry(2.6,.6,1.8),M(0xdfe5e8,{roughness:.5}),5.6,.3,-9.4);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.22,10,40),new THREE.MeshStandardMaterial({color:0xe8fff0,emissive:0x8affc0,emissiveIntensity:.25}));ring.rotation.x=-Math.PI/2;ring.position.set(5.6,.35,-7.7);scene.add(ring);
-add(new THREE.CylinderGeometry(.05,.05,3.4,6),M(0x9aa4a8),8,1.7,-10.4);
-const blink=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),new THREE.MeshBasicMaterial({color:0xff4d4d}));blink.position.set(8,3.45,-10.4);scene.add(blink);
+/* surrounding city + park */
+add(new THREE.BoxGeometry(50,.6,58),M(0x2c3035),0,-.32,-6,false,true);
+{const r=rng("town"),cells=[];for(let gx=0;gx<30;gx++)for(let gz=0;gz<35;gz++){if(gx%5===4||gz%5===4)continue;const x=-23.5+gx*1.6,z=-33.5+gz*1.6;
+  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;cells.push([x,z])}
+ const n=cells.length,lotG=new THREE.BoxGeometry(1.45,.06,1.45),bodyG=new THREE.BoxGeometry(1,.7,.85),roofG=new THREE.ConeGeometry(.82,.55,4),winG2=new THREE.BoxGeometry(.6,.2,.04);
+ const lot=new THREE.InstancedMesh(lotG,M(0x4a4f55),n),body=new THREE.InstancedMesh(bodyG,M(0xffffff),n),roof=new THREE.InstancedMesh(roofG,M(0xffffff),n),win=new THREE.InstancedMesh(winG2,new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xffc061,emissiveIntensity:.9}),n);
+ const o=new THREE.Object3D(),c=new THREE.Color(),walls=[0xf2eadb,0xe9dcc6,0xf5f1ea,0xe3d3b8],roofs=[0xb84a2a,0xc2552d,0xa8432a,0x9c3f25,0xcf6a3a];
+ cells.forEach(([x,z],k)=>{const ry=Math.floor(r()*4)*Math.PI/2,s=.85+r()*.3;
+  o.position.set(x,.03,z);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrix();lot.setMatrixAt(k,o.matrix);
+  o.position.set(x,.35*s+.06,z);o.rotation.set(0,ry,0);o.scale.set(s,s,s);o.updateMatrix();body.setMatrixAt(k,o.matrix);body.setColorAt(k,c.setHex(walls[k%4]));
+  o.position.set(x,.7*s+.06+.27*s,z);o.rotation.set(0,ry+Math.PI/4,0);o.scale.set(s*.95,s,s*.82);o.updateMatrix();roof.setMatrixAt(k,o.matrix);roof.setColorAt(k,c.setHex(roofs[Math.floor(r()*5)]));
+  const dx=Math.sin(ry)*.43*s,dz=Math.cos(ry)*.43*s;o.position.set(x+dx,.4*s+.06,z+dz);o.rotation.set(0,ry,0);o.scale.set(s,s,s);o.updateMatrix();win.setMatrixAt(k,o.matrix)});
+ lot.receiveShadow=body.receiveShadow=roof.receiveShadow=true;body.castShadow=roof.castShadow=true;[lot,body,roof,win].forEach(m=>scene.add(m))}
+{const PZ=-14.6,PD=17.2,r=rng("park");add(new THREE.BoxGeometry(19.4,.08,PD),M(0x3f7a33),0,.04,PZ,false,true);
+ const lake=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshStandardMaterial({color:0x3b88c8,roughness:.15,metalness:.2}));lake.rotation.x=-Math.PI/2;lake.scale.set(5,3.4,1);lake.position.set(.4,.1,PZ-1);lake.receiveShadow=true;scene.add(lake);
+ const shore=new THREE.Mesh(new THREE.RingGeometry(1,1.08,40),M(0xc9b48a));shore.rotation.x=-Math.PI/2;shore.scale.set(5,3.4,1);shore.position.set(.4,.095,PZ-1);scene.add(shore);
+ const path=M(0xc9b48a);[[-6,PZ+5.5,7,.5],[6.5,PZ+5.8,-.6],[-6.8,PZ-6,.4],[6.8,PZ-6.2,-.5]].forEach(([x,z,ry])=>{const m=add(new THREE.BoxGeometry(.35,.03,7),path,x,.1,z,false,true);m.rotation.y=ry});
+ add(new THREE.BoxGeometry(18.6,.03,.35),path,0,.1,PZ+7.6,false,true);
+ const tg=new THREE.IcosahedronGeometry(.6,0),tk=new THREE.CylinderGeometry(.07,.09,.45,5),pts=[];
+ for(let q=0;q<400&&pts.length<150;q++){const x=(r()-.5)*18.4,z=PZ+(r()-.5)*(PD-.8),ex=(x-.4)/5.9,ez=(z-PZ+1)/4.3;if(ex*ex+ez*ez<1||Math.abs(z-(PZ+7.6))<.6)continue;if(pts.some(p=>Math.hypot(p[0]-x,p[1]-z)<.9))continue;pts.push([x,z,.6+r()*.7])}
+ const crown=new THREE.InstancedMesh(tg,M(0xffffff),pts.length),trunk=new THREE.InstancedMesh(tk,M(0x4a3422),pts.length),o=new THREE.Object3D(),c=new THREE.Color(),tc=[0x2f6b2a,0x3d7d33,0x24582a,0x4a8a3a];
+ pts.forEach(([x,z,s],k)=>{o.position.set(x,.3,z);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrix();trunk.setMatrixAt(k,o.matrix);o.position.set(x,.5+.55*s,z);o.rotation.set(0,r()*3,0);o.scale.set(s,s*1.1,s);o.updateMatrix();crown.setMatrixAt(k,o.matrix);crown.setColorAt(k,c.setHex(tc[k%4]))});
+ crown.castShadow=trunk.castShadow=true;scene.add(crown,trunk)}
 /* vehicles + drone */
 const vM=new THREE.MeshStandardMaterial({color:0xd8ffe6,emissive:0x9dffc4,emissiveIntensity:.7});
-const veh=[{m:add(new THREE.BoxGeometry(.5,.4,.95),vM,2.6,.25,0,true,false),ax:"z",fix:2.6,a:-9,b:9.5,sp:.11,ph:0},
- {m:add(new THREE.BoxGeometry(.5,.4,.95),vM,-2.6,.25,0,true,false),ax:"z",fix:-2.6,a:9.5,b:-9,sp:.09,ph:1.7},
+const veh=[{m:add(new THREE.BoxGeometry(.5,.4,.95),vM,2.6,.25,0,true,false),ax:"z",fix:2.6,a:-4.8,b:9.5,sp:.11,ph:0},
+ {m:add(new THREE.BoxGeometry(.5,.4,.95),vM,-2.6,.25,0,true,false),ax:"z",fix:-2.6,a:9.5,b:-4.8,sp:.09,ph:1.7},
  {m:add(new THREE.BoxGeometry(.95,.4,.5),vM,0,.25,5.2,true,false),ax:"x",fix:5.2,a:-7.5,b:7.5,sp:.07,ph:3.1}];
 const drone=new THREE.Group();scene.add(drone);drone.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.14,.5),M(0x111816)));
 [[-.35,-.35],[.35,-.35],[-.35,.35],[.35,.35]].forEach(([x,z])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.02,12),new THREE.MeshBasicMaterial({color:0xbfffd8,transparent:true,opacity:.45}));r.position.set(x,.1,z);drone.add(r)});
@@ -825,14 +830,13 @@ function frame(now){requestAnimationFrame(frame);
     fields.forEach(f=>{if(f.sparks){const a=f.sparks.geometry.attributes.position;f.sparks.userData.seed.forEach((q,k)=>{const u=(T*.18+q[2])%1;a.setXYZ(k,q[0]+Math.sin(T+k)*.08,f.sy+u*1.9,q[1]+Math.cos(T*.8+k)*.08)});a.needsUpdate=true}
       f.flames.forEach((m,k)=>{const fl=.75+.35*Math.sin(T*11+m.userData.ph)+.2*Math.sin(T*23+k);m.scale.set(m.userData.b*(.85+.15*Math.sin(T*7+k)),m.userData.b*fl,m.userData.b*(.85+.15*Math.sin(T*7+k)))});
       if(f.smoke){const a=f.smoke.geometry.attributes.position;f.smoke.userData.seed.forEach((q,k)=>{const u=(T*.12+q[2])%1;a.setXYZ(k,q[0]+Math.sin(T*.5+k)*.3*u,.6+u*3.2,q[1]+u*.6)});a.needsUpdate=true}});
-    holo.position.y=4.6+Math.sin(T*1.4)*.12;holo.rotation.y=Math.sin(T*.5)*.25;blink.visible=Math.sin(T*4)>0;
+    
     if(selG.visible){selPlane.material.opacity=.05+.03*Math.sin(T*3);edge.material.opacity=.4+.2*Math.sin(T*3)}}
   controls.update();composer.render();
   const b=wrap.getBoundingClientRect();
   fields.forEach((f,i)=>{v3.set(f.cx,f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
 window.FARM={select,rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
-document.getElementById("fdemo").onclick=e=>{const on=window.FARMDEMO();e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.lastChild.textContent=on?"Showing preview · tap to exit":"Preview −10 → +10"};
 
 </script>
 </body>
