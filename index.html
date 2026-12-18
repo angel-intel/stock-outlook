@@ -321,9 +321,13 @@ const D={
   day:{s:"Wait for a dip",k:"green",t:"From your analysis: buy zone $400–402, stop $397, targets $407 and $414.",up:["Target",414],dn:["Stop",397]},
   week:{s:"Watch",k:"blue",t:"Merger headlines can swing it either way. $414 (3-month high) is the ceiling to beat."}},
  PLTR:{"n": "Palantir", "c": "#4b5563", "o": 169.89, "h": 173.22, "l": 164.8, "fri": 172.17, "fch": 5.24, "now": 172.17, "iv": 0.6, "watch": 1, "nopm": 1, "day": {"s": "Watch", "k": "blue", "t": "Not owned. Up 20% last week, capped by a $300M Poland defense deal. It's very expensive (about 65x forward earnings), so it needs good news to keep climbing.", "up": ["Friday's high", 173.22], "dn": ["Friday's low", 164.8]}, "week": {"s": "Watch", "k": "blue", "t": "Ceiling $175–177 (early-November highs), support $164.80 then $157.60. No event this week. If you want in, a pullback toward $165 is a better entry than chasing."}, "res": 1}};
+Object.assign(D,{
+ MSFT:{n:"Microsoft",c:"#00a4ef",o:431.29,h:441.96,l:430.91,fri:422.29,fch:4.0,now:439.2,iv:.25,watch:1,day:{s:"Watch",k:"blue",t:"Not owned. Just keep an eye on it."},week:{s:"Watch",k:"blue",t:"Not owned. Just keep an eye on it."}},
+ SPY:{n:"S&P 500 ETF",c:"#6b7280",o:704.91,h:719.24,l:704.86,fri:696.15,fch:3.3,now:719.14,iv:.15,watch:1,day:{s:"Watch",k:"blue",t:"Not owned. Just keep an eye on it."},week:{s:"Watch",k:"blue",t:"Not owned. Just keep an eye on it."}},
+ AAPL:{n:"Apple",c:"#a3aaae",o:326.05,h:329.9,l:324.96,fri:326.57,fch:.66,now:328.73,iv:.26,watch:1,day:{s:"Watch",k:"blue",t:"Not owned. Just keep an eye on it."},week:{s:"Watch",k:"blue",t:"Not owned. Just keep an eye on it."}}});
 let FX=3.32;try{FX=+localStorage.getItem("fx")||3.32}catch(e){}const ils=v=>"₪"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 for(const t in D){const d=D[t];d.pm=d.nopm?null:(d.now/d.fri-1)*100}
-const SCORE={"INTC": [0, -0.3], "TSLA": [0.7, 0.3], "NVDA": [-0.2, -0.3], "META": [0, 0], "MU": [-0.1, 0], "QQQ": [0, 0], "ORCL": [0, -0.2], "AMZN": [0.1, 0.15], "SNDK": [-0.35, -0.8], "ACN": [0.1, 0.1], "PLTR": [0, 0]};
+const SCORE={"INTC": [0, -0.3], "TSLA": [0.7, 0.3], "NVDA": [-0.2, -0.3], "META": [0, 0], "MU": [-0.1, 0], "QQQ": [0, 0], "ORCL": [0, -0.2], "AMZN": [0.1, 0.15], "SNDK": [-0.35, -0.8], "ACN": [0.1, 0.1], "PLTR": [0, 0], "MSFT": [0, 0], "SPY": [0, 0], "AAPL": [0, 0]};
 for(const t in SCORE){D[t].day.sc=SCORE[t][0];D[t].week.sc=SCORE[t][1]}
 const verdict=v=>v<=-1.5?["Sell","var(--dn)"]:v<=-.5?["Lean sell","var(--dn)"]:v<.5?["Hold","var(--sub)"]:v<1.5?["Lean buy","var(--up)"]:["Buy","var(--up)"];
 const posPct=v=>50+v*22.5;
@@ -805,7 +809,7 @@ window.FARMDEMO=()=>{demo=!demo;const vals=[-11,-8,-6,-4,-2,.5,4,8,11];held.forE
 /* surrounding city + park */
 add(new THREE.BoxGeometry(50,.6,58),M(0x2c3035),0,-.32,-6,false,true);
 {const r=rng("town"),cells=[];for(let gx=0;gx<30;gx++)for(let gz=0;gz<35;gz++){if(gx%5===4||gz%5===4)continue;const x=-23.5+gx*1.6,z=-33.5+gz*1.6;
-  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;if([[-12.4,-17.6],[-17.6,-12.4]].some(([a,b])=>Math.hypot(x-a,z-b)<3.2))continue;cells.push([x,z])}
+  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;if([[-23.7,-14.6],[-20.0,-17.6],[-16.4,-20.5],[-12.7,-23.4],[-9.1,-26.3]].some(([a,b])=>Math.hypot(x-a,z-b)<3))continue;cells.push([x,z])}
  const n=cells.length,lot=new THREE.InstancedMesh(new THREE.BoxGeometry(1.45,.06,1.45),M(0x4a4f55),n);lot.receiveShadow=true;scene.add(lot);
  const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),hip=(w,d,h)=>{const g=new THREE.ConeGeometry(.82,h,4);g.rotateY(Math.PI/4);g.scale(w/1.16,1,d/1.16);return g},
   gable=(w,d,h,alongZ)=>{const sh=new THREE.Shape();sh.moveTo(-d/2,0);sh.lineTo(d/2,0);sh.lineTo(0,h);sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(Math.PI/2);if(alongZ)g.rotateY(Math.PI/2);g.computeVertexNormals();return g};
@@ -877,7 +881,7 @@ const selPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.5,4.5),new THREE.MeshBas
 const watchT=Object.keys(D).filter(t=>!D[t].sh),WF=[];
 const WCOL=[0x2b2623,0x2b2623,0x5d5868,0x6e6680,0x7d7396,0x8a80aa,0x8e82c4,0x8b7cf6,0x9d86fb,0xb39dfc,0xc9b8fd,0xe2b24c];
 function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();for(let q=pickables.length-1;q>=0;q--)if(pickables[q].userData.t===t)pickables.splice(q,1)}
-  const WP=[[-12.4,-17.6],[-17.6,-12.4],[-15,-22],[-22,-15]],cx=WP[j%4][0],cz=WP[j%4][1],dc=health(t),ph=phaseOf(dc),r=rng(t+"watch"),group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);
+  const WP=[[-23.7,-14.6],[-20.0,-17.6],[-16.4,-20.5],[-12.7,-23.4],[-9.1,-26.3]],cx=WP[j%5][0],cz=WP[j%5][1],dc=health(t),ph=phaseOf(dc),r=rng(t+"watch"),group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);
   const H=[.6,1.6,2.2,2.6,2.9,3.2,3.6,4.2,4.9,5.6,6.3,7][ph],mat=M(WCOL[ph],ph>=6&&ph<=10?{roughness:.2,metalness:.5,flatShading:false}:{});let top=H,flames=[],sparks=null,smoke=null;
   const mk=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;group.add(o);return o};
   mk(new THREE.CylinderGeometry(2,2.1,.2,24),M(0x4a4f56),0,.1,0);
