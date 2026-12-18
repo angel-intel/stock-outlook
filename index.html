@@ -673,7 +673,7 @@ const road=M(0x3b4047);
 const held=Object.keys(D).filter(t=>D[t].sh).sort((a,b)=>D[b].sh*D[b].now-D[a].sh*D[a].now).slice(0,9);
 const fields=[],pickables=[];
 const health=t=>{const d=D[t];return (d.now/d.fri-1)*100};
-const PH=[['Rubble', '#ef4444'], ['Burning ruin', '#f87171'], ['Condemned', '#fb923c'], ['Damaged', '#fbbf24'], ['Run-down', '#facc15'], ['Plain', '#94a3b8'], ['Steady', '#86efac'], ['Growing', '#4ade80'], ['Thriving', '#22c55e'], ['Skyscraper', '#2dd4bf'], ['Landmark', '#22d3ee'], ['Icon', '#fcd34d']];
+const PH=[['Rubble', '#ef4444'], ['Burning ruin', '#f87171'], ['Condemned', '#fb923c'], ['Damaged', '#fbbf24'], ['Run-down', '#facc15'], ['Plain', '#94a3b8'], ['Steady', '#86efac'], ['Growing', '#4ade80'], ['Thriving', '#22c55e'], ['Spire hall', '#2dd4bf'], ['Bell tower', '#22d3ee'], ['Golden keep', '#fcd34d']];
 const phaseOf=dc=>dc<=-10?0:dc<=-7?1:dc<=-5?2:dc<=-3?3:dc<=-1?4:dc<0?5:dc<1?6:dc<3?7:dc<5?8:dc<7?9:dc<10?10:11;
 const status=dc=>PH[phaseOf(dc)];
 function P(g,o={}){if(g.index)g=g.toNonIndexed();if(g.attributes.uv)g.deleteAttribute("uv");const m=new THREE.Matrix4().compose(new THREE.Vector3(o.x||0,o.y||0,o.z||0),new THREE.Quaternion().setFromEuler(new THREE.Euler(o.rx||0,o.ry||0,o.rz||0)),new THREE.Vector3(...(o.s||[1,1,1])));g.applyMatrix4(m);return g}
