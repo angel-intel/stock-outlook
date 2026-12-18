@@ -191,6 +191,15 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .fbtn:active{transform:scale(.97)}
 #ffield{transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1)}#ffield.out{opacity:0;transform:translateY(14px)}
 .fimg{display:flex;gap:8px}.fimg .fbtn{background:#0f1d15;color:var(--g);border:1px solid var(--fl);box-shadow:none;height:44px;font-size:15px}.fimg .fbtn.del{flex:0 0 auto;width:auto;padding:0 16px;color:#f87171}
+.yp{background:#1b1d21;border:1px solid #2a2d33;border-radius:4px;margin:14px -8px 0;padding:16px 14px 6px;color:#fff}
+.yp .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.yp .nm0{font-size:15px;font-weight:700;color:#a9adb5;letter-spacing:.02em}
+.yp .tot{font-size:17px;white-space:nowrap;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}.yp .tot span{margin-left:8px;font-weight:500}
+.yp .ctl{display:flex;gap:22px;align-items:center;color:#c9ccd2;padding-top:18px}.yp .ctl button{background:none;border:0;color:inherit;padding:4px;cursor:pointer;display:grid;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.yp.closed .ctl .chev{transform:rotate(180deg)}.yp .rows{overflow:hidden;transition:max-height .45s cubic-bezier(.2,.9,.25,1)}.yp.closed .rows{max-height:0!important}
+.yr{display:grid;grid-template-columns:minmax(0,1fr) 92px 96px;gap:8px;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid #2c2f35;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.yr:last-child{border-bottom:0}.yr:active{background:#22252a}.yr b{display:block;font-size:18px;font-weight:700}.yr small{display:block;font-size:15px;color:#a9adb5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.yr .r{text-align:right;font-variant-numeric:tabular-nums}.yr .r i{display:block;font-style:normal;font-size:18px;font-weight:600}.yr .r em{display:inline-block;margin-top:6px;font-style:normal;font-size:16px;font-weight:500;color:#fff;border-radius:4px;padding:3px 8px;min-width:84px;text-align:right;font-size:15px}
+.yr svg{width:92px;height:44px;display:block}.yp .ft{display:flex;justify-content:flex-end;padding:12px 0 10px;border-top:1px solid #2c2f35}.yp .ft button{background:none;border:0;font:inherit;font-size:17px;font-weight:600;color:#3b82f6;display:flex;align-items:center;gap:8px;cursor:pointer}
 .fnote{font-size:12px;color:var(--fs);margin-top:14px;line-height:1.5}
 svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -206,9 +215,8 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;strok
       <div class="fstage"><div id="farmCanvas"></div><div id="flabels"></div>
         <div class="fmodes"><button data-m="3d" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button data-m="orbit" aria-pressed="false">Orbit</button><button data-m="2d" aria-pressed="false">2D map</button></div>
         <div class="flive"><i></i><span id="fliveTx"></span></div></div>
-      <div class="fcard" id="fseason"></div>
+      <div class="yp" id="yport"></div>
       <div class="fcard" id="ffield" hidden></div>
-      <p class="fnote">Each building is a stock you own. The better it's doing today vs the previous close, the better the building: from burning rubble at −10% to a golden tower at +10%. 12 phases in all; tap the ? for the list.</p>
     </div>
     <div id="listv" hidden>
     <div class="ftabs" role="tablist" style="margin:0 0 6px"><button data-v="farm" aria-selected="false">City</button><button data-v="list" aria-selected="true">Holdings</button><button data-v="ideas" aria-selected="false">Ideas</button></div>
@@ -540,15 +548,28 @@ $("isheet").addEventListener("click",e=>{if(e.target.id==="isheet"){e.currentTar
  el.addEventListener("touchend",e=>{if(y===null)return;const d=e.changedTouches[0].clientY-y;el.style.transition="";el.style.transform="";if(d>90){sh.classList.remove("on");sh.setAttribute("aria-hidden","true")}y=null})})();
 ideasRender();
 const pct1=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%";
-function farmSeason(){const H=Object.keys(D).filter(t=>D[t].sh);let val=0,cost=0,day=0;H.forEach(t=>{const d=D[t];val+=d.sh*d.now;cost+=d.sh*d.avg;day+=d.sh*(d.now-d.fri)});
-  const chips=["NVDA","INTC","MU","SNDK"].reduce((a,t)=>a+D[t].sh*D[t].now,0)/val*100,up=H.filter(t=>D[t].now>=D[t].fri).length;
+function farmSeason(){const H=Object.keys(D).filter(t=>D[t].sh);let val=0,day=0;H.forEach(t=>{const d=D[t];val+=d.sh*d.now;day+=d.sh*(d.now-d.fri)});
   $("fliveTx").textContent=`Live · ${H.length} buildings · ${nis(val)}`;
-  $("fseason").innerHTML=`<div class="hd"><b>Today · Nov 30</b><span class="fbadge"><svg class="ic" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"/></svg>${up} of ${H.length} rising</span></div>
-  <div class="ftiles"><div class="ftile"><small>Portfolio value <span class="fchip"${day<0?' style="background:rgba(248,113,113,.14);color:#f87171"':""}>${pct1(day/(val-day)*100)}</span></small><b>${nis(val)}</b></div>
-  <div class="ftile"><small>Today so far</small><b style="color:${day>=0?"#4ade80":"#f87171"}">${day>=0?"+":""}${nis(day)}</b><div class="fb"><i data-w="${Math.min(100,Math.abs(day)/val*100*25).toFixed(0)}"></i></div></div>
-  <div class="ftile"><small>Total return</small><b style="color:${val>=cost?"#4ade80":"#f87171"}">${pct1((val/cost-1)*100)}</b></div>
-  <div class="ftile"><small>In chip stocks</small><b>${Math.round(chips)}%</b><div class="fb"><i data-w="${chips.toFixed(0)}" style="background:#facc15"></i></div></div></div>`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$("fseason").querySelectorAll(".fb i").forEach(i=>i.style.width=i.dataset.w+"%")))}
+  const now=Date.now(),key="ticks:"+new Date().toDateString();let TK={};try{TK=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+  H.forEach(t=>{const d=D[t];if(!d.live)return;const a=TK[t]=TK[t]||[];if(!a.length||a[a.length-1][1]!==d.now){a.push([now,d.now]);if(a.length>400)a.shift()}});
+  try{localStorage.setItem(key,JSON.stringify(TK))}catch(e){}
+  H.sort((a,b)=>D[b].sh*D[b].now-D[a].sh*D[a].now);
+  const f2=v=>(v<0?"-":"")+Math.abs(v*FX).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),up=day>=0,G="#3fa36d",R="#e5484d",tc=c=>c?"#3fa36d":"#e5484d";
+  const sp=t=>{const d=D[t],pts=[[0,d.fri]].concat((TK[t]||[]).map((p,k)=>[k+1,p[1]]));if(pts.length<3)pts.push([1,(d.fri+d.now)/2],[2,d.now]);
+    const ys=pts.map(p=>p[1]).concat(d.fri),lo=Math.min(...ys),hi=Math.max(...ys),n=pts[pts.length-1][0]||1,X=x=>2+x/n*112,Y=y=>4+(hi-y)/((hi-lo)||1)*34,c=d.now>=d.fri?G:R,id="g"+t;
+    const line=pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
+    return `<svg viewBox="0 0 118 44"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity=".05"/></linearGradient></defs>
+    <polygon points="2,44 ${line} ${X(n).toFixed(1)},44" fill="url(#${id})"/><line x1="2" x2="116" y1="${Y(d.fri).toFixed(1)}" y2="${Y(d.fri).toFixed(1)}" stroke="#8b9099" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <polyline points="${line}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${X(n).toFixed(1)}" cy="${Y(d.now).toFixed(1)}" r="3" fill="${c}"/></svg>`};
+  const el=$("yport"),closed=el.classList.contains("closed");
+  el.innerHTML=`<div class="top"><div><div class="nm0">PORT</div><div class="tot">₪${f2(val)}<span style="color:${tc(up)}">${up?"+":"-"}${f2(Math.abs(day)).replace("-","")} (${up?"+":"-"}${Math.abs(day/(val-day)*100).toFixed(2)}%)</span></div></div>
+  <div class="ctl"><button aria-label="Collapse" class="chev" id="ychev"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M6 15l6-6 6 6"/></svg></button></div></div>
+  <div class="rows">${H.map(t=>{const d=D[t],pc=(d.now/d.fri-1)*100;return `<button class="yr" data-yt="${t}"><div><b>${t}</b><small>${FULL[t]||d.n}</small></div>${sp(t)}<div class="r"><i>${d.now.toFixed(2)}</i><em style="background:${pc>=0?"#2f9e62":"#d9363e"}">${pc>=0?"+":""}${pc.toFixed(2)}%</em></div></button>`}).join("")}</div>
+  <div class="ft"><button id="ydet">View details <svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+  const rows=el.querySelector(".rows");rows.style.maxHeight=rows.scrollHeight+"px";if(closed)el.classList.add("closed")}
+const FULL={NVDA:"NVIDIA Corporation",INTC:"Intel Corporation",META:"Meta Platforms, Inc.",MU:"Micron Technology, Inc.",ORCL:"Oracle Corporation",QQQ:"Invesco QQQ Trust",SNDK:"Sandisk Corporation",AMZN:"Amazon.com, Inc.",ACN:"Accenture plc"};
+document.addEventListener("click",e=>{if(e.target.closest("#ychev")){$("yport").classList.toggle("closed");return}if(e.target.closest("#ydet")){setView("list");return}
+  const r=e.target.closest("[data-yt]");if(r)open(r.dataset.yt)});
 function scanDraw(cv,dc){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);const w=r.width,h=r.height,hp=Math.max(-1,Math.min(1,dc/10));
   g.fillStyle="#0a1a10";g.fillRect(0,0,w,h);const L=hp>=0?50+hp*12:50;for(let y=6;y<h-10;y+=6){g.fillStyle=`hsla(${hp>=0?140-hp*25:140},${70+Math.max(0,hp)*25}%,${L}%,${.55+.25*Math.sin(y)})`;g.fillRect(0,y,w,3)}
   if(hp<0){const t=-hp,R=Math.sqrt(t)*h*.75;g.filter="blur(6px)";const cols=t<.4?["#e6d36a"]:t<.75?["#e6a23a","#c9733a"]:["#2a1a10","#ff5a1f","#ffb02e"];
@@ -745,8 +766,9 @@ function buildField(i,t,dc){
     if(ph===10){bx(b,W*.75,1.2,W*.75,mat,0,H+.6,0);bx(b,W*.5,1,W*.5,mat,0,H+1.7,0);wins(b,W*.75,W*.75,H,H+1.2,1,0,r);const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,1.5,6),M(0xd1d5db));a.position.y=H+2.95;b.add(a);
       const l=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xff4d4d}));l.position.y=H+3.75;b.add(l);top=H+3.8}
     if(ph===11){const gm=M(0xf3c95a,{roughness:.3,metalness:.7});bx(b,W*.7,1.2,W*.7,gm,0,H+.6,0);wins(b,W*.7,W*.7,H,H+1.2,1,0,r);const sp=new THREE.Mesh(new THREE.ConeGeometry(.45,2.2,8),gm);sp.position.y=H+2.3;sp.castShadow=true;b.add(sp);top=H+3.4}}
-  {const url=window.BIMG(t);if(url){let c=TEX[t];if(!c||c.url!==url){const tex=new THREE.TextureLoader().load(url);tex.colorSpace=THREE.SRGBColorSpace;c=TEX[t]={url,tex}}
-    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false,transparent:true,alphaTest:.04}),pg=new THREE.PlaneGeometry(1.3,1.3),y=ph<2?1.1:Math.max(.95,H-.85);
+  {const url=window.BIMG(t);if(url){let c=TEX[t];if(!c||c.url!==url){const cv=document.createElement("canvas");cv.width=cv.height=256;const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;const im=new Image();
+      im.onload=()=>{const g=cv.getContext("2d"),k=.8*Math.min(256/im.width,256/im.height),w=im.width*k,h=im.height*k;g.clearRect(0,0,256,256);g.shadowColor="rgba(0,0,0,.9)";g.shadowBlur=10;g.shadowOffsetX=3;g.shadowOffsetY=7;for(let q=0;q<3;q++)g.drawImage(im,(256-w)/2,(256-h)/2-4,w,h);tex.needsUpdate=true};im.src=url;c=TEX[t]={url,tex}}
+    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false,transparent:true,alphaTest:.01,depthWrite:false}),pg=new THREE.PlaneGeometry(1.3,1.3),y=ph<2?1.1:Math.max(.95,H-.85);
     if(ph<2){const post=new THREE.Mesh(new THREE.BoxGeometry(.08,1.1,.08),M(0x9ca3af));post.position.set(0,.55,W/2+.3);host.add(post)}
     const faces=ph<2?[[0,W/2+.35,0],[0,W/2+.25,Math.PI]]:[[0,W/2+.06,0],[W/2+.06,0,Math.PI/2],[0,-W/2-.06,Math.PI],[-W/2-.06,0,-Math.PI/2]];
     faces.forEach(([x,z,ry])=>{const p=new THREE.Mesh(pg,pm);p.position.set(x,y,z);p.rotation.y=ry;host.add(p)})}}
