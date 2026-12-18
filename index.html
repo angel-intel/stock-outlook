@@ -543,9 +543,9 @@ function farmSeason(){const H=Object.keys(D).filter(t=>D[t].sh);let val=0,cost=0
   const chips=["NVDA","INTC","MU","SNDK"].reduce((a,t)=>a+D[t].sh*D[t].now,0)/val*100,up=H.filter(t=>D[t].now>=D[t].fri).length;
   $("fliveTx").textContent=`Live · ${H.length} buildings · ${nis(val)}`;
   $("fseason").innerHTML=`<div class="hd"><b>Today · Nov 30</b><span class="fbadge"><svg class="ic" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"/></svg>${up} of ${H.length} rising</span></div>
-  <div class="ftiles"><div class="ftile"><small>Portfolio value <span class="fchip">${pct1(day/(val-day)*100)}</span></small><b>${nis(val)}</b></div>
-  <div class="ftile"><small>Today so far</small><b style="color:${day>=0?"#4ade80":"#fb923c"}">${day>=0?"+":""}${nis(day)}</b><div class="fb"><i data-w="${Math.min(100,Math.abs(day)/val*100*25).toFixed(0)}"></i></div></div>
-  <div class="ftile"><small>Total return</small><b style="color:${val>=cost?"#4ade80":"#fb923c"}">${pct1((val/cost-1)*100)}</b></div>
+  <div class="ftiles"><div class="ftile"><small>Portfolio value <span class="fchip"${day<0?' style="background:rgba(248,113,113,.14);color:#f87171"':""}>${pct1(day/(val-day)*100)}</span></small><b>${nis(val)}</b></div>
+  <div class="ftile"><small>Today so far</small><b style="color:${day>=0?"#4ade80":"#f87171"}">${day>=0?"+":""}${nis(day)}</b><div class="fb"><i data-w="${Math.min(100,Math.abs(day)/val*100*25).toFixed(0)}"></i></div></div>
+  <div class="ftile"><small>Total return</small><b style="color:${val>=cost?"#4ade80":"#f87171"}">${pct1((val/cost-1)*100)}</b></div>
   <div class="ftile"><small>In chip stocks</small><b>${Math.round(chips)}%</b><div class="fb"><i data-w="${chips.toFixed(0)}" style="background:#facc15"></i></div></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$("fseason").querySelectorAll(".fb i").forEach(i=>i.style.width=i.dataset.w+"%")))}
 function scanDraw(cv,dc){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);const w=r.width,h=r.height,hp=Math.max(-1,Math.min(1,dc/10));
@@ -557,7 +557,7 @@ window.FARMUI={field(t,dc,st,crop){const el=$("ffield");$("fhint").style.opacity
   if(!t){el.classList.add("out");setTimeout(()=>{if(el.classList.contains("out"))el.hidden=true},300);return}
   const d=D[t],v=d.sh*d.now,g=v-d.sh*d.avg,[w,wc]=verdict(d.day.sc);el.hidden=false;el.classList.add("out");
   el.innerHTML=`<div class="hd"><b>${t} <span style="font-weight:500;color:#8fb59c;font-size:14px">${crop||""}</span></b><span class="fbadge" style="background:${st[1]}22;color:${st[1]}"><svg class="ic" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/></svg>${st[0]}</span></div>
-    <div class="f3"><div class="ftile"><small>Today</small><b style="color:${dc>=0?"#4ade80":"#facc15"}">${pct1(dc)}</b></div><div class="ftile"><small>Total return</small><b style="color:${g>=0?"#4ade80":"#fb923c"}">${pct1((d.now/d.avg-1)*100)}</b></div><div class="ftile"><small>Value</small><b>${nis(v)}</b></div></div>
+    <div class="f3"><div class="ftile"><small>Today</small><b style="color:${dc>=0?"#4ade80":"#f87171"}">${pct1(dc)}</b></div><div class="ftile"><small>Total return</small><b style="color:${g>=0?"#4ade80":"#f87171"}">${pct1((d.now/d.avg-1)*100)}</b></div><div class="ftile"><small>Value</small><b>${nis(v)}</b></div></div>
   <div class="ftile" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Today's plan</small><span style="font-weight:800;color:${wc==="var(--sub)"?"#cfe9d8":wc}">${d.day.s.startsWith(w)?d.day.s:w+" · "+d.day.s}</span></div>
   <button class="fbtn" data-open="${t}"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>Open ${t}</button>`;
   requestAnimationFrame(()=>{el.classList.remove("out");el.scrollIntoView({behavior:"smooth",block:"nearest"})})}};
@@ -787,7 +787,7 @@ const selG=new THREE.Group();scene.add(selG);selG.visible=false;
 const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.5,.9,4.5)),new THREE.LineBasicMaterial({color:0xa8ffcc,transparent:true,opacity:.55}));edge.position.y=.45;selG.add(edge);
 const selPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.5,4.5),new THREE.MeshBasicMaterial({color:0x4ade80,transparent:true,opacity:.06,depthWrite:false}));selPlane.rotation.x=-Math.PI/2;selPlane.position.y=.95;selG.add(selPlane);
 /* labels */
-function renderLabels(){labels.innerHTML=fields.map(f=>{const[st,c]=status(f.dc);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}).join("")}
+function renderLabels(){labels.innerHTML=fields.map(f=>{const[st,c]=status(f.dc);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}).join("")}
 renderLabels();
 labels.addEventListener("click",e=>{const b=e.target.closest(".flab");if(b)select(b.dataset.t)});
 /* camera */
