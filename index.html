@@ -239,7 +239,7 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;strok
     <div class="ovw" id="outlook"></div>
     <div id="ideas"></div>
     <div class="alert" style="margin-top:14px"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div><b>Skip more chip stocks.</b> Many "best stocks for December" lists lead with Micron, Applied Materials and Sandisk. For you they'd add to risk you already have too much of.</div></div>
-    <p class="note">Prices from your broker (16:32 Israel); TSLA and PLTR from earlier research. Stock prices in dollars; value and gains in shekels at ₪3.30 per dollar. "Today so far" is vs Friday's close. Not financial advice.</p>
+    <p class="note">Prices from your broker (16:32 Israel); TSLA and PLTR from earlier research. Stock prices in dollars; value and gains in shekels at <span id="fxtx">₪3.32</span> per dollar (updated daily). "Today so far" is vs Friday's close. Not financial advice.</p>
     </div>
   </section>
 
@@ -320,7 +320,7 @@ const D={
   day:{s:"Wait for a dip",k:"green",t:"From your analysis: buy zone $400–402, stop $397, targets $407 and $414.",up:["Target",414],dn:["Stop",397]},
   week:{s:"Watch",k:"blue",t:"Merger headlines can swing it either way. $414 (3-month high) is the ceiling to beat."}},
  PLTR:{"n": "Palantir", "c": "#4b5563", "o": 169.89, "h": 173.22, "l": 164.8, "fri": 172.17, "fch": 5.24, "now": 172.17, "iv": 0.6, "watch": 1, "nopm": 1, "day": {"s": "Watch", "k": "blue", "t": "Not owned. Up 20% last week, capped by a $300M Poland defense deal. It's very expensive (about 65x forward earnings), so it needs good news to keep climbing.", "up": ["Friday's high", 173.22], "dn": ["Friday's low", 164.8]}, "week": {"s": "Watch", "k": "blue", "t": "Ceiling $175–177 (early-November highs), support $164.80 then $157.60. No event this week. If you want in, a pullback toward $165 is a better entry than chasing."}, "res": 1}};
-const FX=3.30,ils=v=>"₪"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let FX=3.32;try{FX=+localStorage.getItem("fx")||3.32}catch(e){}const ils=v=>"₪"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 for(const t in D){const d=D[t];d.pm=d.nopm?null:(d.now/d.fri-1)*100}
 const SCORE={"INTC": [0, -0.3], "TSLA": [0.7, 0.3], "NVDA": [-0.2, -0.3], "META": [0, 0], "MU": [-0.1, 0], "QQQ": [0, 0], "ORCL": [0, -0.2], "AMZN": [0.1, 0.15], "SNDK": [-0.35, -0.8], "ACN": [0.1, 0.1], "PLTR": [0, 0]};
 for(const t in SCORE){D[t].day.sc=SCORE[t][0];D[t].week.sc=SCORE[t][1]}
@@ -605,6 +605,8 @@ shEl.addEventListener("touchstart",e=>{shY=shEl.scrollTop<=0?e.touches[0].client
 shEl.addEventListener("touchmove",e=>{if(shY===null)return;const dy=e.touches[0].clientY-shY;if(dy>0){shEl.style.transition="none";shEl.style.transform=`translateY(${dy}px)`}},{passive:true});
 shEl.addEventListener("touchend",e=>{if(shY===null)return;const dy=e.changedTouches[0].clientY-shY;shEl.style.transition="";shEl.style.transform="";if(dy>90)help(false);shY=null});
 home();
+fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS").then(r=>r.json()).then(j=>{const v=j&&j.rates&&j.rates.ILS;if(!(v>2&&v<6))return;FX=v;try{localStorage.setItem("fx",v)}catch(e){}
+  const x=$("fxtx");if(x)x.textContent="₪"+v.toFixed(3);home();farmSeason()}).catch(()=>{});
 {const FH={key:null,timer:null,last:{}},pill=$("fhtx"),ks=$("ksheet");
  try{FH.key=localStorage.getItem("fhKey")}catch(e){}
  const msg=t=>{pill.textContent=t;$("fhmsg").textContent=t};
