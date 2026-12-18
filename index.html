@@ -163,6 +163,7 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .flab i{width:6px;height:6px;border-radius:50%}.flab span{font-weight:700}
 .flab.demo{border-style:dashed}
 .flab.thr{border-color:rgba(74,222,128,.55)}
+.flab.w{border-color:rgba(167,139,250,.7);background:rgba(30,20,50,.78)}.flab.w svg{width:11px;height:11px;stroke:#c4b5fd;fill:none;stroke-width:2.4}
 .flab.on{background:#4ade80;color:#052e16;border-color:#4ade80}.flab.on span{color:#052e16!important}
 .fmodes{position:absolute;left:12px;bottom:12px;display:flex;background:rgba(11,22,16,.85);border:1px solid var(--fl);border-radius:999px;padding:3px}
 .fmodes button{font:inherit;font-size:12px;font-weight:600;color:var(--fs);background:none;border:0;border-radius:999px;padding:6px 10px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;transition:background .25s,color .25s}
@@ -290,7 +291,7 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="lg"><span class="accp sw" style="background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)">60%+</span><div><b>Fairly reliable.</b></div></div>
   <div class="lg"><span class="accp sw" style="background:color-mix(in srgb,var(--mid) 16%,transparent);color:var(--mid)">30–60%</span><div><b>Rough guess.</b></div></div>
   <div class="lg"><span class="accp sw" style="background:color-mix(in srgb,var(--dn) 16%,transparent);color:var(--dn)">Under 30%</span><div><b>Don't trust it much.</b> It's the chance the price lands within 1% of the line.</div></div>
-  <h4>The city: 12 building phases</h4><p style="font-size:13px;color:var(--sub);margin:0 0 4px">Based on today's change vs the previous close.</p><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#ef4444 18%,transparent);color:#ef4444">1 · Rubble</span><div>−10% or worse</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#f87171 18%,transparent);color:#f87171">2 · Burning ruin</span><div>−10% to −7%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#fb923c 18%,transparent);color:#fb923c">3 · Condemned</span><div>−7% to −5%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#fbbf24 18%,transparent);color:#fbbf24">4 · Damaged</span><div>−5% to −3%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#facc15 18%,transparent);color:#facc15">5 · Run-down</span><div>−3% to −1%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#94a3b8 18%,transparent);color:#94a3b8">6 · Plain</span><div>−1% to 0%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#86efac 18%,transparent);color:#86efac">7 · Steady</span><div>0% to +1%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#4ade80 18%,transparent);color:#4ade80">8 · Growing</span><div>+1% to +3%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#22c55e 18%,transparent);color:#22c55e">9 · Thriving</span><div>+3% to +5%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#2dd4bf 18%,transparent);color:#2dd4bf">10 · Skyscraper</span><div>+5% to +7%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#22d3ee 18%,transparent);color:#22d3ee">11 · Landmark</span><div>+7% to +10%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#fcd34d 18%,transparent);color:#fcd34d">12 · Icon</span><div>+10% or more</div></div><div class="lg"><b>Tap a building</b><div>See its phase, return, value and today's plan; "Open" goes to the full stock page.</div></div>
+  <h4>The city: 12 building phases</h4><p style="font-size:13px;color:var(--sub);margin:0 0 4px">Based on today's change vs the previous close.</p><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#ef4444 18%,transparent);color:#ef4444">1 · Rubble</span><div>−10% or worse</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#f87171 18%,transparent);color:#f87171">2 · Burning ruin</span><div>−10% to −7%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#fb923c 18%,transparent);color:#fb923c">3 · Condemned</span><div>−7% to −5%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#fbbf24 18%,transparent);color:#fbbf24">4 · Damaged</span><div>−5% to −3%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#facc15 18%,transparent);color:#facc15">5 · Run-down</span><div>−3% to −1%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#94a3b8 18%,transparent);color:#94a3b8">6 · Plain</span><div>−1% to 0%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#86efac 18%,transparent);color:#86efac">7 · Steady</span><div>0% to +1%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#4ade80 18%,transparent);color:#4ade80">8 · Growing</span><div>+1% to +3%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#22c55e 18%,transparent);color:#22c55e">9 · Thriving</span><div>+3% to +5%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#2dd4bf 18%,transparent);color:#2dd4bf">10 · Skyscraper</span><div>+5% to +7%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#22d3ee 18%,transparent);color:#22d3ee">11 · Landmark</span><div>+7% to +10%</div></div><div class="lg"><span class="pill sw" style="background:color-mix(in srgb,#fcd34d 18%,transparent);color:#fcd34d">12 · Icon</span><div>+10% or more</div></div><div class="lg"><b>Purple round towers</b><div>Your watchlist (stocks you don't own), at the edge of the city. Same 12 phases; tap one to open its page.</div></div><div class="lg"><b>Tap a building</b><div>See its phase, return, value and today's plan; "Open" goes to the full stock page.</div></div>
   <h4>Gestures</h4>
   <div class="lg"><b>Tap</b><div>Open a stock.</div></div>
   <div class="lg"><b>Hold</b><div>Peek. Let go to open, swipe up or down to close.</div></div>
@@ -448,6 +449,7 @@ function setMode(md){if(md===mode)return;mode=md;$("tToday").setAttribute("aria-
   const b=$("sBody");b.classList.add("out");setTimeout(()=>{anim=true;draw();body();b.classList.remove("out")},180)}
 $("tToday").onclick=()=>setMode("today");$("tWeek").onclick=()=>setMode("week");
 
+window.OPEN=t=>open(t);
 function open(t){tk=t;B=build(t);header();body();window.scrollTo(0,0);
   $("stage").classList.add("on-stock");$("home").classList.add("pushed");const s=$("stock");s.setAttribute("aria-hidden","false");
   requestAnimationFrame(()=>{s.classList.add("open");ul();anim=true;geo=null;draw()})}
@@ -646,7 +648,7 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"})}catch(e){wrap.innerHTML='<p class="fnogl">3D isn\'t available on this device.</p>';throw e}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;wrap.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x050d08);scene.fog=new THREE.Fog(0x050d08,55,110);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050d08);scene.fog=new THREE.Fog(0x050d08,70,165);
 const camera=new THREE.PerspectiveCamera(32,1,.1,300);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=14;controls.maxDistance=90;controls.maxPolarAngle=1.3;controls.autoRotateSpeed=.7;
 const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
@@ -797,7 +799,7 @@ window.FARMDEMO=()=>{demo=!demo;const vals=[-11,-8,-6,-4,-2,.5,4,8,11];held.forE
 /* surrounding city + park */
 add(new THREE.BoxGeometry(50,.6,58),M(0x2c3035),0,-.32,-6,false,true);
 {const r=rng("town"),cells=[];for(let gx=0;gx<30;gx++)for(let gz=0;gz<35;gz++){if(gx%5===4||gz%5===4)continue;const x=-23.5+gx*1.6,z=-33.5+gz*1.6;
-  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;cells.push([x,z])}
+  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;if([[-12.4,-17.6],[-17.6,-12.4]].some(([a,b])=>Math.hypot(x-a,z-b)<3.2))continue;cells.push([x,z])}
  const n=cells.length,lotG=new THREE.BoxGeometry(1.45,.06,1.45),bodyG=new THREE.BoxGeometry(1,.7,.85),roofG=new THREE.ConeGeometry(.82,.55,4),winG2=new THREE.BoxGeometry(.6,.2,.04);
  const lot=new THREE.InstancedMesh(lotG,M(0x4a4f55),n),body=new THREE.InstancedMesh(bodyG,M(0xffffff),n),roof=new THREE.InstancedMesh(roofG,M(0xffffff),n),win=new THREE.InstancedMesh(winG2,new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xffc061,emissiveIntensity:.9}),n);
  const o=new THREE.Object3D(),c=new THREE.Color(),walls=[0xf2eadb,0xe9dcc6,0xf5f1ea,0xe3d3b8],roofs=[0xb84a2a,0xc2552d,0xa8432a,0x9c3f25,0xcf6a3a];
@@ -830,9 +832,29 @@ const selG=new THREE.Group();scene.add(selG);selG.visible=false;
 const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.5,.9,4.5)),new THREE.LineBasicMaterial({color:0xa8ffcc,transparent:true,opacity:.55}));edge.position.y=.45;selG.add(edge);
 const selPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.5,4.5),new THREE.MeshBasicMaterial({color:0x4ade80,transparent:true,opacity:.06,depthWrite:false}));selPlane.rotation.x=-Math.PI/2;selPlane.position.y=.95;selG.add(selPlane);
 /* labels */
-function renderLabels(){labels.innerHTML=fields.map(f=>{const[st,c]=status(f.dc);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}).join("")}
+/* watchlist towers, outside the city */
+const watchT=Object.keys(D).filter(t=>!D[t].sh),WF=[];
+const WCOL=[0x2b2623,0x2b2623,0x5d5868,0x6e6680,0x7d7396,0x8a80aa,0x8e82c4,0x8b7cf6,0x9d86fb,0xb39dfc,0xc9b8fd,0xe2b24c];
+function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();for(let q=pickables.length-1;q>=0;q--)if(pickables[q].userData.t===t)pickables.splice(q,1)}
+  const WP=[[-12.4,-17.6],[-17.6,-12.4],[-15,-22],[-22,-15]],cx=WP[j%4][0],cz=WP[j%4][1],dc=health(t),ph=phaseOf(dc),r=rng(t+"watch"),group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);
+  const H=[.6,1.6,2.2,2.6,2.9,3.2,3.6,4.2,4.9,5.6,6.3,7][ph],mat=M(WCOL[ph],ph>=6&&ph<=10?{roughness:.2,metalness:.5,flatShading:false}:{});let top=H,flames=[],sparks=null,smoke=null;
+  const mk=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;group.add(o);return o};
+  mk(new THREE.CylinderGeometry(2,2.1,.2,24),M(0x4a4f56),0,.1,0);
+  if(ph<=1){mk(new THREE.CylinderGeometry(.9,1.25,H,12,1,true),mat,0,H/2,0).material.side=THREE.DoubleSide;
+    for(let q=0;q<22;q++){const f=new THREE.Mesh(flameG,r()<.5?fireM:fireM2);f.position.set((r()-.5)*2,.4+r()*H*.8,(r()-.5)*2);f.userData.ph=r()*6.28;f.userData.b=.8+r()*.8;group.add(f);flames.push(f)}}
+  else{mk(new THREE.CylinderGeometry(.95,1.25,H,20),mat,0,H/2+.2,0);
+    const lit=[0,0,.15,.3,.45,.6,.85,1,1,1,1,1][ph];for(let y=.9;y<H-.3;y+=.7){if(r()>lit)continue;const ring=new THREE.Mesh(new THREE.CylinderGeometry(.96+.3*(1-(y+.2)/H)*1.04,.96+.3*(1-(y+.2)/H),.14,20,1,true),litM);ring.position.y=y+.2;group.add(ring)}
+    if(ph>=8){const c=mk(new THREE.ConeGeometry(.75,1.6,20),mat,0,H+1,0);top=H+1.8}
+    if(ph===11){const sp=mk(new THREE.ConeGeometry(.3,2.6,8),M(0xf3c95a,{roughness:.3,metalness:.7}),0,H+2.9,0);top=H+4.2}
+    const beacon=new THREE.Mesh(new THREE.SphereGeometry(.14,8,8),new THREE.MeshBasicMaterial({color:0xc4b5fd}));beacon.position.y=top+.4;group.add(beacon)}
+  if(ph>=10){const N=40,pos=new Float32Array(N*3),seed=[];for(let q=0;q<N;q++)seed.push([(r()-.5)*3.6,(r()-.5)*3.6,r()]);const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    sparks=new THREE.Points(g,new THREE.PointsMaterial({color:0xe9dcff,size:.22,transparent:true,opacity:.9,depthWrite:false}));sparks.userData.seed=seed;group.add(sparks)}
+  group.traverse(o=>{if(o.isMesh){o.userData.t=t;o.userData.watch=1;pickables.push(o)}});
+  const f={t,cx,cz,dc,ph,sy:Math.max(.9,top-1.2),group,flames,sparks,smoke,watch:1};WF[j]=f;return f}
+watchT.forEach((t,j)=>buildWatch(j,t));
+function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=status(f.dc)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=status(f.dc);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}).join("")}
 renderLabels();
-labels.addEventListener("click",e=>{const b=e.target.closest(".flab");if(b)select(b.dataset.t)});
+labels.addEventListener("click",e=>{const b=e.target.closest(".flab");if(!b)return;if(b.dataset.w)window.OPEN(b.dataset.t);else select(b.dataset.t)});
 /* camera */
 let W=1,H=1,baseDist=50,focus=null,mode="3d";const tgt=new THREE.Vector3(0,0,-.3),dir=new THREE.Vector3(1,1.32,1.25).normalize();
 let tween=null;
@@ -848,7 +870,7 @@ const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY]});
 renderer.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=renderer.domElement.getBoundingClientRect();
   ptr.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(pickables)[0];
-  if(hit)select(hit.object.userData.t);else select(null)});
+  if(hit&&hit.object.userData.watch)window.OPEN(hit.object.userData.t);else if(hit)select(hit.object.userData.t);else select(null)});
 function select(t){
   document.querySelectorAll(".flab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   const f=fields.find(x=>x.t===t);focus=f||null;
@@ -865,16 +887,16 @@ function frame(now){requestAnimationFrame(frame);
   if(T<3.2)fields.forEach(f=>setPlants(f,reduce?null:p=>(T-.35-p.d*.07)/.9,T));else if(!reduce&&(++swayTick%2===0))fields.forEach(f=>{if(f.crop.sway)setPlants(f,null,T)});
   if(!reduce){veh.forEach(v=>{const u=(Math.sin(T*v.sp*6+v.ph)+1)/2,pos=v.a+(v.b-v.a)*u;if(v.ax==="z")v.m.position.set(v.fix,.25,pos);else v.m.position.set(pos,.25,v.fix)});
     drone.position.set(Math.cos(T*.35)*4.4,3.2+Math.sin(T*1.7)*.15,2.6+Math.sin(T*.35)*4.4);drone.rotation.y=T*.6;
-    fields.forEach(f=>{if(f.sparks){const a=f.sparks.geometry.attributes.position;f.sparks.userData.seed.forEach((q,k)=>{const u=(T*.18+q[2])%1;a.setXYZ(k,q[0]+Math.sin(T+k)*.08,f.sy+u*1.9,q[1]+Math.cos(T*.8+k)*.08)});a.needsUpdate=true}
+    fields.concat(WF).forEach(f=>{if(f.sparks){const a=f.sparks.geometry.attributes.position;f.sparks.userData.seed.forEach((q,k)=>{const u=(T*.18+q[2])%1;a.setXYZ(k,q[0]+Math.sin(T+k)*.08,f.sy+u*1.9,q[1]+Math.cos(T*.8+k)*.08)});a.needsUpdate=true}
       f.flames.forEach((m,k)=>{const fl=.75+.35*Math.sin(T*11+m.userData.ph)+.2*Math.sin(T*23+k);m.scale.set(m.userData.b*(.85+.15*Math.sin(T*7+k)),m.userData.b*fl,m.userData.b*(.85+.15*Math.sin(T*7+k)))});
       if(f.smoke){const a=f.smoke.geometry.attributes.position;f.smoke.userData.seed.forEach((q,k)=>{const u=(T*.12+q[2])%1;a.setXYZ(k,q[0]+Math.sin(T*.5+k)*.3*u,.6+u*3.2,q[1]+u*.6)});a.needsUpdate=true}});
     
     if(selG.visible){selPlane.material.opacity=.05+.03*Math.sin(T*3);edge.material.opacity=.4+.2*Math.sin(T*3)}}
   controls.update();composer.render();
   const b=wrap.getBoundingClientRect();
-  fields.forEach((f,i)=>{v3.set(f.cx,f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
+  fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.sy+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
-window.FARM={select,img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
+window.FARM={select,img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
 
 </script>
 </body>
