@@ -190,6 +190,7 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .fbtn{width:100%;margin-top:12px;height:48px;border:0;border-radius:14px;background:var(--g);color:#052e16;font:inherit;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 6px 24px rgba(74,222,128,.25);transition:transform .15s}
 .fbtn:active{transform:scale(.97)}
 #ffield{transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1)}#ffield.out{opacity:0;transform:translateY(14px)}
+.fimg{display:flex;gap:8px}.fimg .fbtn{background:#0f1d15;color:var(--g);border:1px solid var(--fl);box-shadow:none;height:44px;font-size:15px}.fimg .fbtn.del{flex:0 0 auto;width:auto;padding:0 16px;color:#f87171}
 .fnote{font-size:12px;color:var(--fs);margin-top:14px;line-height:1.5}
 svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -553,13 +554,20 @@ function scanDraw(cv,dc){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devic
   if(hp<0){const t=-hp,R=Math.sqrt(t)*h*.75;g.filter="blur(6px)";const cols=t<.4?["#e6d36a"]:t<.75?["#e6a23a","#c9733a"]:["#2a1a10","#ff5a1f","#ffb02e"];
     for(let k=0;k<18;k++){g.fillStyle=cols[k%cols.length];g.beginPath();g.arc(w*.6+Math.sin(k*2.1)*R*(1+t),h*.45+Math.cos(k*1.7)*R*.45,R*.5,0,7);g.fill()}g.filter="none"}
   if(hp>0){for(let k=0;k<Math.round(hp*40);k++){g.fillStyle="rgba(240,255,190,.8)";g.fillRect((k*53.7)%w,(k*31.3)%(h-14),2,2)}}}
+function bimg(t){try{return localStorage.getItem("bimg:"+t)}catch(e){return null}}
+window.BIMG=bimg;
+document.addEventListener("change",async e=>{const inp=e.target.closest("[data-img]");if(!inp||!inp.files[0])return;const t=inp.dataset.img;
+  try{const url=URL.createObjectURL(inp.files[0]),im=new Image();im.src=url;await im.decode();const S=256,cv=document.createElement("canvas");cv.width=cv.height=S;const g=cv.getContext("2d"),k=Math.max(S/im.width,S/im.height),w=im.width*k,h=im.height*k;
+   g.drawImage(im,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(url);localStorage.setItem("bimg:"+t,cv.toDataURL("image/png"))}catch(err){return}
+  window.FARM&&window.FARM.img(t)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-imgdel]");if(!b)return;const t=b.dataset.imgdel;try{localStorage.removeItem("bimg:"+t)}catch(err){}window.FARM&&window.FARM.img(t)});
 window.FARMUI={field(t,dc,st,crop){const el=$("ffield");
   if(!t){el.classList.add("out");setTimeout(()=>{if(el.classList.contains("out"))el.hidden=true},300);return}
   const d=D[t],v=d.sh*d.now,g=v-d.sh*d.avg,[w,wc]=verdict(d.day.sc);el.hidden=false;el.classList.add("out");
   el.innerHTML=`<div class="hd"><b>${t} <span style="font-weight:500;color:#8fb59c;font-size:14px">${crop||""}</span></b><span class="fbadge" style="background:${st[1]}22;color:${st[1]}"><svg class="ic" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/></svg>${st[0]}</span></div>
     <div class="f3"><div class="ftile"><small>Today</small><b style="color:${dc>=0?"#4ade80":"#f87171"}">${pct1(dc)}</b></div><div class="ftile"><small>Total return</small><b style="color:${g>=0?"#4ade80":"#f87171"}">${pct1((d.now/d.avg-1)*100)}</b></div><div class="ftile"><small>Value</small><b>${nis(v)}</b></div></div>
   <div class="ftile" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Today's plan</small><span style="font-weight:800;color:${wc==="var(--sub)"?"#cfe9d8":wc}">${d.day.s.startsWith(w)?d.day.s:w+" · "+d.day.s}</span></div>
-  <button class="fbtn" data-open="${t}"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>Open ${t}</button>`;
+  <button class="fbtn" data-open="${t}"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>Open ${t}</button><div class="fimg"><label class="fbtn"><input type="file" accept="image/*" data-img="${t}" hidden><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>${bimg(t)?"Change image":"Add image"}</label>${bimg(t)?`<button class="fbtn del" data-imgdel="${t}">Remove</button>`:""}</div>`;
   requestAnimationFrame(()=>{el.classList.remove("out");el.scrollIntoView({behavior:"smooth",block:"nearest"})})}};
 function setView(v){const farm=v==="farm";$("farmv").hidden=!farm;$("listv").hidden=farm;$("home").classList.toggle("farmmode",farm);
   document.querySelectorAll(".ftabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
@@ -718,15 +726,16 @@ function bx(g,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,
 function wins(g,w,d,y0,y1,litP,dimP,r){const pos=[];for(let y=y0+.38;y<y1-.22;y+=.5)for(let fc=0;fc<4;fc++){const len=fc<2?w:d,n=Math.max(1,Math.floor((len-.2)/.45));for(let k=0;k<n;k++){const u=-len/2+(k+.5)*len/n,q=r();
   const p=fc===0?[u,y,d/2+.01,0]:fc===1?[u,y,-d/2-.01,0]:fc===2?[w/2+.01,y,u,Math.PI/2]:[-w/2-.01,y,u,Math.PI/2];p.push(q<litP?0:q<litP+dimP?1:2);pos.push(p)}}
   [litM,dimM,darkM].forEach((m,j)=>{const L=pos.filter(p=>p[4]===j);if(!L.length)return;const im=new THREE.InstancedMesh(winG,m,L.length);L.forEach((p,k)=>{wd.position.set(p[0],p[1],p[2]);wd.rotation.set(0,p[3],0);wd.updateMatrix();im.setMatrixAt(k,wd.matrix)});g.add(im)})}
+const TEX={};
 function buildField(i,t,dc){
   const old=fields[i];if(old){old.group.removeFromParent();for(let q=pickables.length-1;q>=0;q--)if(pickables[q].userData.t===t&&!pickables[q].userData.soil)pickables.splice(q,1)}
   const col=i%3,row=Math.floor(i/3),cx=(col-1)*5.2,cz=-2.6+row*5.2,r=rng(t+"city"),ph=phaseOf(dc),hp=Math.max(-1,Math.min(1,dc/10));
   const group=new THREE.Group();group.position.set(cx,.22,cz);scene.add(group);
   const W=2.2,H=[.5,1.4,1.9,2.3,2.5,2.6,3,3.6,4.4,5.4,6.4,7][ph],c=BCOL[ph],glass=ph>=9&&ph<=10,mat=M(c,glass?{roughness:.15,metalness:.55,flatShading:false}:{});
-  const lit=[0,0,0,.12,.25,.55,.9,.92,.95,1,1,1][ph],dim=[0,0,0,.25,.45,.3,.1,.08,.05,0,0,0][ph];let top=H;
+  let host=group;const lit=[0,0,0,.12,.25,.55,.9,.92,.95,1,1,1][ph],dim=[0,0,0,.25,.45,.3,.1,.08,.05,0,0,0][ph];let top=H;
   if(ph===0){for(let k=0;k<16;k++){const s=.25+r()*.5;const m=bx(group,s,s*.6,s,M(r()<.5?0x3a3532:0x24201e),(r()-.5)*2.4,s*.3+r()*.15,(r()-.5)*2.4);m.rotation.set(r(),r()*3,r())}}
   else if(ph===1){[[-.8,-.8],[.8,-.8],[-.8,.8],[.6,.7],[0,-.9]].forEach(([x,z],k)=>{const h=.4+r()*H;bx(group,k<2?.9:.6,h,.25,mat,x,h/2,z)});bx(group,2.2,.12,2.2,M(0x1d1a18),0,.06,0)}
-  else{const b=new THREE.Group();group.add(b);if(ph===2){b.rotation.z=.07;b.rotation.x=-.03}
+  else{const b=new THREE.Group();group.add(b);host=b;if(ph===2){b.rotation.z=.07;b.rotation.x=-.03}
     bx(b,W,H,W,mat,0,H/2,0);wins(b,W,W,0,H,lit,dim,r);
     if(ph===2)for(let k=0;k<5;k++){const m=bx(b,.5,.06,.06,boardM,(r()-.5)*1.4,.5+k*.3,W/2+.04);m.rotation.z=(r()-.5)*1.4}
     if(ph===3){const m=bx(b,.05,1.4,.04,M(0x111111),.3,H*.6,W/2+.04);m.rotation.z=.35}
@@ -736,6 +745,11 @@ function buildField(i,t,dc){
     if(ph===10){bx(b,W*.75,1.2,W*.75,mat,0,H+.6,0);bx(b,W*.5,1,W*.5,mat,0,H+1.7,0);wins(b,W*.75,W*.75,H,H+1.2,1,0,r);const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,1.5,6),M(0xd1d5db));a.position.y=H+2.95;b.add(a);
       const l=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xff4d4d}));l.position.y=H+3.75;b.add(l);top=H+3.8}
     if(ph===11){const gm=M(0xf3c95a,{roughness:.3,metalness:.7});bx(b,W*.7,1.2,W*.7,gm,0,H+.6,0);wins(b,W*.7,W*.7,H,H+1.2,1,0,r);const sp=new THREE.Mesh(new THREE.ConeGeometry(.45,2.2,8),gm);sp.position.y=H+2.3;sp.castShadow=true;b.add(sp);top=H+3.4}}
+  {const url=window.BIMG(t);if(url){let c=TEX[t];if(!c||c.url!==url){const tex=new THREE.TextureLoader().load(url);tex.colorSpace=THREE.SRGBColorSpace;c=TEX[t]={url,tex}}
+    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false}),pg=new THREE.PlaneGeometry(1.3,1.3),y=ph<2?1.1:Math.max(.95,H-.85);
+    if(ph<2){const post=new THREE.Mesh(new THREE.BoxGeometry(.08,1.1,.08),M(0x9ca3af));post.position.set(0,.55,W/2+.3);host.add(post)}
+    const p1=new THREE.Mesh(pg,pm);p1.position.set(0,y,(ph<2?W/2+.35:W/2+.06));host.add(p1);
+    if(ph>=2){const p2=new THREE.Mesh(pg,pm);p2.position.set(W/2+.06,y,0);p2.rotation.y=Math.PI/2;host.add(p2)}}}
   group.traverse(o=>{if(o.isMesh){o.userData.t=t;pickables.push(o)}});
   let sparks=null,flames=[],smoke=null;
   if(ph>=10){const N=ph===11?60:30,pos=new Float32Array(N*3),seed=[];for(let q=0;q<N;q++)seed.push([(r()-.5)*3.6,(r()-.5)*3.6,r()]);
@@ -836,7 +850,7 @@ function frame(now){requestAnimationFrame(frame);
   const b=wrap.getBoundingClientRect();
   fields.forEach((f,i)=>{v3.set(f.cx,f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
-window.FARM={select,rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
+window.FARM={select,img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
 
 </script>
 </body>
