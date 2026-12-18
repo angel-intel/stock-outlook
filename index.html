@@ -746,7 +746,7 @@ const wd=new THREE.Object3D(),winG=new THREE.BoxGeometry(.2,.24,.05);
 const litM=new THREE.MeshStandardMaterial({color:0xffe7a3,emissive:0xffc95e,emissiveIntensity:1.1}),dimM=new THREE.MeshStandardMaterial({color:0x8a7a55,emissive:0x6a5020,emissiveIntensity:.45}),darkM=M(0x15181b),boardM=M(0xa0632a);
 const BCOL=[0x3a3532,0x2b2623,0x615b55,0x8a857f,0xb5a58a,0xc5c9ce,0x9fb6cc,0x5b8fc7,0x3fae8f,0x86d9cc,0xaee6ee,0xe2b24c];
 function bx(g,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
-function wins(g,w,d,y0,y1,litP,dimP,r,ex){const pos=[];for(let y=y0+.38;y<y1-.22;y+=.5)for(let fc=0;fc<4;fc++){const len=fc<2?w:d,n=Math.max(1,Math.floor((len-.2)/.45));for(let k=0;k<n;k++){const u=-len/2+(k+.5)*len/n,q=r();if(ex!=null&&Math.abs(y-ex)<.85&&Math.abs(u)<.85)continue;
+function wins(g,w,d,y0,y1,litP,dimP,r,ex){const pos=[];for(let y=y0+.38;y<y1-.22;y+=.5)for(let fc=0;fc<4;fc++){const len=fc<2?w:d,n=Math.max(1,Math.floor((len-.2)/.45));for(let k=0;k<n;k++){const u=-len/2+(k+.5)*len/n,q=r();if(ex!=null&&Math.abs(y-ex)<1.05&&Math.abs(u)<1.05)continue;
   const p=fc===0?[u,y,d/2+.01,0]:fc===1?[u,y,-d/2-.01,0]:fc===2?[w/2+.01,y,u,Math.PI/2]:[-w/2-.01,y,u,Math.PI/2];p.push(q<litP?0:q<litP+dimP?1:2);pos.push(p)}}
   [litM,dimM,darkM].forEach((m,j)=>{const L=pos.filter(p=>p[4]===j);if(!L.length)return;const im=new THREE.InstancedMesh(winG,m,L.length);L.forEach((p,k)=>{wd.position.set(p[0],p[1],p[2]);wd.rotation.set(0,p[3],0);wd.updateMatrix();im.setMatrixAt(k,wd.matrix)});g.add(im)})}
 const TEX={};
@@ -759,7 +759,7 @@ function buildField(i,t,dc){
   if(ph===0){for(let k=0;k<16;k++){const s=.25+r()*.5;const m=bx(group,s,s*.6,s,M(r()<.5?0x3a3532:0x24201e),(r()-.5)*2.4,s*.3+r()*.15,(r()-.5)*2.4);m.rotation.set(r(),r()*3,r())}}
   else if(ph===1){[[-.8,-.8],[.8,-.8],[-.8,.8],[.6,.7],[0,-.9]].forEach(([x,z],k)=>{const h=.4+r()*H;bx(group,k<2?.9:.6,h,.25,mat,x,h/2,z)});bx(group,2.2,.12,2.2,M(0x1d1a18),0,.06,0)}
   else{const b=new THREE.Group();group.add(b);host=b;if(ph===2){b.rotation.z=.07;b.rotation.x=-.03}
-    bx(b,W,H,W,mat,0,H/2,0);wins(b,W,W,0,H,lit,dim,r,window.BIMG(t)?Math.max(.95,H-.85):null);
+    bx(b,W,H,W,mat,0,H/2,0);wins(b,W,W,0,H,lit,dim,r,window.BIMG(t)?Math.max(1.1,H-1.05):null);
     if(ph===2)for(let k=0;k<5;k++){const m=bx(b,.5,.06,.06,boardM,(r()-.5)*1.4,.5+k*.3,W/2+.04);m.rotation.z=(r()-.5)*1.4}
     if(ph===3){const m=bx(b,.05,1.4,.04,M(0x111111),.3,H*.6,W/2+.04);m.rotation.z=.35}
     if(ph===7){bx(b,.14,H+1.8,.14,M(0xf59e0b),W/2-.2,(H+1.8)/2,W/2-.2);bx(b,2.6,.1,.1,M(0xf59e0b),W/2-.9,H+1.75,W/2-.2);[[-1,-1],[1,-1],[-1,1]].forEach(([x,z])=>bx(b,.08,.7,.08,M(0x9ca3af),x*.9,H+.35,z*.9));top=H+1.8}
@@ -769,9 +769,9 @@ function buildField(i,t,dc){
       const l=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xff4d4d}));l.position.y=H+3.75;b.add(l);top=H+3.8}
     if(ph===11){const gm=M(0xf3c95a,{roughness:.3,metalness:.7});bx(b,W*.7,1.2,W*.7,gm,0,H+.6,0);wins(b,W*.7,W*.7,H,H+1.2,1,0,r);const sp=new THREE.Mesh(new THREE.ConeGeometry(.45,2.2,8),gm);sp.position.y=H+2.3;sp.castShadow=true;b.add(sp);top=H+3.4}}
   {const url=window.BIMG(t);if(url){let c=TEX[t];if(!c||c.url!==url){const cv=document.createElement("canvas");cv.width=cv.height=256;const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;const im=new Image();
-      im.onload=()=>{const g=cv.getContext("2d"),k=.8*Math.min(256/im.width,256/im.height),w=im.width*k,h=im.height*k;g.clearRect(0,0,256,256);g.shadowColor="rgba(0,0,0,.9)";g.shadowBlur=10;g.shadowOffsetX=3;g.shadowOffsetY=7;for(let q=0;q<3;q++)g.drawImage(im,(256-w)/2,(256-h)/2-4,w,h);tex.needsUpdate=true};im.src=url;c=TEX[t]={url,tex}}
-    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false,transparent:true,alphaTest:.01,depthWrite:false}),pg=new THREE.PlaneGeometry(1.3,1.3),y=ph<2?1.1:Math.max(.95,H-.85);
-    if(ph<2){const post=new THREE.Mesh(new THREE.BoxGeometry(.08,1.1,.08),M(0x9ca3af));post.position.set(0,.55,W/2+.3);host.add(post)}
+      im.onload=()=>{const g=cv.getContext("2d"),k=.92*Math.min(256/im.width,256/im.height),w=im.width*k,h=im.height*k;g.clearRect(0,0,256,256);g.shadowColor="rgba(0,0,0,.45)";g.shadowBlur=6;g.shadowOffsetX=1;g.shadowOffsetY=3;g.drawImage(im,(256-w)/2,(256-h)/2-2,w,h);tex.needsUpdate=true};im.src=url;c=TEX[t]={url,tex}}
+    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false,transparent:true,alphaTest:.01,depthWrite:false}),pg=new THREE.PlaneGeometry(1.85,1.85),y=ph<2?1.3:Math.max(1.1,H-1.05);
+    if(ph<2){const post=new THREE.Mesh(new THREE.BoxGeometry(.08,1.3,.08),M(0x9ca3af));post.position.set(0,.65,W/2+.3);host.add(post)}
     const faces=ph<2?[[0,W/2+.35,0],[0,W/2+.25,Math.PI]]:[[0,W/2+.06,0],[W/2+.06,0,Math.PI/2],[0,-W/2-.06,Math.PI],[-W/2-.06,0,-Math.PI/2]];
     faces.forEach(([x,z,ry])=>{const p=new THREE.Mesh(pg,pm);p.position.set(x,y,z);p.rotation.y=ry;host.add(p)})}}
   group.traverse(o=>{if(o.isMesh){o.userData.t=t;pickables.push(o)}});
