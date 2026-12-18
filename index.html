@@ -557,7 +557,7 @@ function scanDraw(cv,dc){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devic
 function bimg(t){try{return localStorage.getItem("bimg:"+t)}catch(e){return null}}
 window.BIMG=bimg;
 document.addEventListener("change",async e=>{const inp=e.target.closest("[data-img]");if(!inp||!inp.files[0])return;const t=inp.dataset.img;
-  try{const url=URL.createObjectURL(inp.files[0]),im=new Image();im.src=url;await im.decode();const S=256,cv=document.createElement("canvas");cv.width=cv.height=S;const g=cv.getContext("2d"),k=Math.max(S/im.width,S/im.height),w=im.width*k,h=im.height*k;
+  try{const url=URL.createObjectURL(inp.files[0]),im=new Image();im.src=url;await im.decode();const S=256,cv=document.createElement("canvas");cv.width=cv.height=S;const g=cv.getContext("2d"),k=Math.min(S/im.width,S/im.height),w=im.width*k,h=im.height*k;
    g.drawImage(im,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(url);localStorage.setItem("bimg:"+t,cv.toDataURL("image/png"))}catch(err){return}
   window.FARM&&window.FARM.img(t)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-imgdel]");if(!b)return;const t=b.dataset.imgdel;try{localStorage.removeItem("bimg:"+t)}catch(err){}window.FARM&&window.FARM.img(t)});
@@ -746,10 +746,10 @@ function buildField(i,t,dc){
       const l=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xff4d4d}));l.position.y=H+3.75;b.add(l);top=H+3.8}
     if(ph===11){const gm=M(0xf3c95a,{roughness:.3,metalness:.7});bx(b,W*.7,1.2,W*.7,gm,0,H+.6,0);wins(b,W*.7,W*.7,H,H+1.2,1,0,r);const sp=new THREE.Mesh(new THREE.ConeGeometry(.45,2.2,8),gm);sp.position.y=H+2.3;sp.castShadow=true;b.add(sp);top=H+3.4}}
   {const url=window.BIMG(t);if(url){let c=TEX[t];if(!c||c.url!==url){const tex=new THREE.TextureLoader().load(url);tex.colorSpace=THREE.SRGBColorSpace;c=TEX[t]={url,tex}}
-    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false}),pg=new THREE.PlaneGeometry(1.3,1.3),y=ph<2?1.1:Math.max(.95,H-.85);
+    const pm=new THREE.MeshBasicMaterial({map:c.tex,toneMapped:false,transparent:true,alphaTest:.04}),pg=new THREE.PlaneGeometry(1.3,1.3),y=ph<2?1.1:Math.max(.95,H-.85);
     if(ph<2){const post=new THREE.Mesh(new THREE.BoxGeometry(.08,1.1,.08),M(0x9ca3af));post.position.set(0,.55,W/2+.3);host.add(post)}
-    const p1=new THREE.Mesh(pg,pm);p1.position.set(0,y,(ph<2?W/2+.35:W/2+.06));host.add(p1);
-    if(ph>=2){const p2=new THREE.Mesh(pg,pm);p2.position.set(W/2+.06,y,0);p2.rotation.y=Math.PI/2;host.add(p2)}}}
+    const faces=ph<2?[[0,W/2+.35,0],[0,W/2+.25,Math.PI]]:[[0,W/2+.06,0],[W/2+.06,0,Math.PI/2],[0,-W/2-.06,Math.PI],[-W/2-.06,0,-Math.PI/2]];
+    faces.forEach(([x,z,ry])=>{const p=new THREE.Mesh(pg,pm);p.position.set(x,y,z);p.rotation.y=ry;host.add(p)})}}
   group.traverse(o=>{if(o.isMesh){o.userData.t=t;pickables.push(o)}});
   let sparks=null,flames=[],smoke=null;
   if(ph>=10){const N=ph===11?60:30,pos=new Float32Array(N*3),seed=[];for(let q=0;q<N;q++)seed.push([(r()-.5)*3.6,(r()-.5)*3.6,r()]);
