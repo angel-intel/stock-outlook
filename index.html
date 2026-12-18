@@ -654,7 +654,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;wrap.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1a14);scene.fog=new THREE.Fog(0x16302a,80,300);
 const camera=new THREE.PerspectiveCamera(48,1,.1,1200);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=14;controls.maxDistance=140;controls.maxPolarAngle=1.3;controls.autoRotateSpeed=.7;
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=14;controls.maxDistance=220;controls.maxPolarAngle=1.3;controls.autoRotateSpeed=.7;
 const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.28,.35,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
 scene.add(new THREE.HemisphereLight(0xd8fff0,0x1a2a18,1.25));
@@ -807,7 +807,12 @@ let demo=false;
 window.FARMDEMO=()=>{demo=!demo;const vals=[-11,-8,-6,-4,-2,.5,4,8,11];held.forEach((t,i)=>{const f=buildField(i,t,demo?vals[i]:health(t));setPlants(f,null,0)});renderLabels();
   if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}return demo};
 /* surrounding city + park */
-const WALLR=44;add(new THREE.CylinderGeometry(WALLR+1.6,WALLR+1.6,.6,120),M(0x2c3035),0,-.32,-6,false,true);
+const WALLR=64;add(new THREE.CylinderGeometry(WALLR+1.6,WALLR+1.6,.6,120),M(0x2c3035),0,-.52,-6,false,true);
+const HGT=(x,z)=>{const d=Math.hypot(x,z+6),k=Math.min(1,Math.max(0,(d-27)/12))*Math.min(1,Math.max(0,(WALLR-3-d)/9));return Math.max(0,k*(3.4+2.4*Math.sin(x*.07+.7)+2*Math.cos(z*.085+1.3)+1.7*Math.sin((x-z)*.045)))};
+window.HGT=HGT;
+{const g=new THREE.RingGeometry(.01,WALLR+1.4,160,60);g.rotateX(-Math.PI/2);g.translate(0,0,-6);const p=g.attributes.position,cols=[],c=new THREE.Color(),a=new THREE.Color(0x2c3035),b=new THREE.Color(0x3d4a35);
+ for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k),h=HGT(x,z);p.setY(k,h-.02);c.copy(a).lerp(b,Math.min(1,h/2.5));cols.push(c.r,c.g,c.b)}
+ g.setAttribute("color",new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true}));m.receiveShadow=true;scene.add(m)}
 /* the great wall */
 {const H=10,cz=-6,stone=M(0x9d9482,{roughness:.95,side:THREE.DoubleSide}),stone2=M(0x857c6b,{roughness:.95,side:THREE.DoubleSide}),top=M(0x6e675a,{side:THREE.DoubleSide});
  const o=new THREE.Mesh(new THREE.CylinderGeometry(WALLR+1.1,WALLR+1.6,H,140,1,true),stone);o.position.set(0,H/2-.6,cz);scene.add(o);
@@ -819,9 +824,9 @@ const WALLR=44;add(new THREE.CylinderGeometry(WALLR+1.6,WALLR+1.6,.6,120),M(0x2c
  [0,Math.PI/2,Math.PI,Math.PI*1.5].forEach(a=>{const g=new THREE.Group();g.position.set(Math.cos(a)*(WALLR+.4),0,cz+Math.sin(a)*(WALLR+.4));g.rotation.y=-a+Math.PI/2;scene.add(g);
   const box=(w,h,d,m,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);q.castShadow=true;g.add(q)};
   box(6,H+2.4,3.2,gm,0,(H+2.4)/2-.6,0);box(3,4.4,3.3,am,0,1.6,0);box(2.6,3.9,.15,dm,0,1.4,-1.7);box(6.4,.5,3.6,M(0x6e675a),0,H+1.85,0)})}
-{const r=rng("town"),cells=[];for(let gx=0;gx<50;gx++)for(let gz=0;gz<56;gz++){if(gx%5===4||gz%5===4)continue;const x=-39.5+gx*1.6,z=-49.5+gz*1.6;
-  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;if([[-20,-17],[17,-30],[27,3],[-27,10],[3,25]].some(([a,b])=>Math.hypot(x-a,z-b)<3))continue;if(Math.hypot(x,z+6)>WALLR-2.2)continue;cells.push([x,z])}
- const n=cells.length,lot=new THREE.InstancedMesh(new THREE.BoxGeometry(1.45,.06,1.45),M(0x4a4f55),n);lot.receiveShadow=true;scene.add(lot);
+{const r=rng("town"),cells=[];for(let gx=0;gx<80;gx++)for(let gz=0;gz<80;gz++){if(gx%5===4||gz%5===4)continue;const x=-63.5+gx*1.6,z=-73.5+gz*1.6;
+  if(x>-10.6&&x<10.6&&z>-23.4&&z<12)continue;if([[-30,-27],[26,-46],[42,2],[-42,14],[4,40]].some(([a,b])=>Math.hypot(x-a,z-b)<3))continue;if(Math.hypot(x,z+6)>WALLR-2.2)continue;cells.push([x,z])}
+ const n=cells.length,lot=new THREE.InstancedMesh(new THREE.BoxGeometry(1.45,.8,1.45),M(0x4a4f55),n);lot.receiveShadow=true;scene.add(lot);
  const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),hip=(w,d,h)=>{const g=new THREE.ConeGeometry(.82,h,4);g.rotateY(Math.PI/4);g.scale(w/1.16,1,d/1.16);return g},
   gable=(w,d,h,alongZ)=>{const sh=new THREE.Shape();sh.moveTo(-d/2,0);sh.lineTo(d/2,0);sh.lineTo(0,h);sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(Math.PI/2);if(alongZ)g.rotateY(Math.PI/2);g.computeVertexNormals();return g};
  const MAT={wall:M(0xffffff),roof:M(0xffffff),win:new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xffc061,emissiveIntensity:.9}),dark:M(0x4a3426),door:M(0xcfd4d9),chim:M(0x8a5a44)};
@@ -833,9 +838,9 @@ const WALLR=44;add(new THREE.CylinderGeometry(WALLR+1.6,WALLR+1.6,.6,120),M(0x2c
   {w:22,p:[["wall",B(1.05,.8,.8),0,.4,0],["roof",gable(1.15,.95,.65),0,.8,0],["chim",B(.12,.4,.12),.3,1.2,-.15],["win",B(.55,.2,.04),0,.45,.41]]}];
  const tot=V.reduce((a,v)=>a+v.w,0),pick=()=>{let q=r()*tot;for(let k=0;k<V.length;k++){q-=V[k].w;if(q<0)return k}return 0};
  const buckets=V.map(v=>v.p.map(()=>[])),o=new THREE.Object3D(),base=new THREE.Matrix4(),loc=new THREE.Matrix4(),walls=[0xf3ecdf,0xe8dcc4,0xf6f2ea,0xe2d2b6,0xd9cbb2],roofs=[0xc4552b,0xd0642f,0xb94a26,0xa8452a,0xd97a3a,0x9a3c22];
- cells.forEach(([x,z],k)=>{o.position.set(x,.03,z);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrix();lot.setMatrixAt(k,o.matrix);
+ cells.forEach(([x,z],k)=>{const hh=HGT(x,z);o.position.set(x,hh-.37,z);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.updateMatrix();lot.setMatrixAt(k,o.matrix);
   const vi=pick(),ry=Math.floor(r()*4)*Math.PI/2,sc=.9+r()*.2,wc=walls[Math.floor(r()*walls.length)],rc=roofs[Math.floor(r()*roofs.length)];
-  base.compose(new THREE.Vector3(x,.06,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)),new THREE.Vector3(sc,sc,sc));
+  base.compose(new THREE.Vector3(x,.06+hh,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)),new THREE.Vector3(sc,sc,sc));
   V[vi].p.forEach((p,pi)=>{loc.makeTranslation(p[2],p[3],p[4]);buckets[vi][pi].push([base.clone().multiply(loc),p[0]==="wall"?wc:p[0]==="roof"?rc:null])})});
  const c=new THREE.Color();V.forEach((v,vi)=>v.p.forEach((p,pi)=>{const L=buckets[vi][pi];if(!L.length)return;const im=new THREE.InstancedMesh(p[1],MAT[p[0]],L.length);
   L.forEach(([m,col],k)=>{im.setMatrixAt(k,m);if(col!=null)im.setColorAt(k,c.setHex(col))});im.castShadow=p[0]==="wall"||p[0]==="roof";im.receiveShadow=true;scene.add(im)}))}
@@ -864,16 +869,16 @@ const WALLR=44;add(new THREE.CylinderGeometry(WALLR+1.6,WALLR+1.6,.6,120),M(0x2c
  const wg=new THREE.BufferGeometry();wg.setAttribute("position",new THREE.Float32BufferAttribute(wp,3));scene.add(new THREE.Points(wg,new THREE.PointsMaterial({color:0xffd28a,size:.9,fog:false,transparent:true,opacity:.8})))}
 /* traffic */
 const LANES=[],lane=(ax,fix,a,b)=>{const hc=Math.sqrt(Math.max(0,(WALLR-3)**2-(ax==="z"?fix:fix+6)**2)),lo=ax==="z"?-6-hc:-hc,hi=ax==="z"?-6+hc:hc;a=Math.max(lo,Math.min(a,b));b=Math.min(hi,Math.max(a,b));if(b-a<6)return;LANES.push({ax,fix:fix+.22,a,b});LANES.push({ax,fix:fix-.22,a:b,b:a})};
-[-25.1,30.9].forEach(x=>lane("z",x,-50,38));[-35.1,28.9].forEach(z=>lane("x",z,-40,40));[-17.1,22.9].forEach(x=>lane("z",x,-50,38));
-const CARS=[];{const r=rng("cars");LANES.forEach(L=>{const len=Math.abs(L.b-L.a),n=Math.floor(len/40);for(let k=0;k<n;k++)CARS.push({L,len,u:(k+r()*.6)/n,sp:1.5+r()*1.3})})}
+[-41.1,-25.1,22.9,38.9].forEach(x=>lane("z",x,-72,60));[-51.1,-35.1,28.9,44.9].forEach(z=>lane("x",z,-66,66));
+const CARS=[];{const r=rng("cars");LANES.forEach(L=>{const len=Math.abs(L.b-L.a),n=Math.floor(len/55);for(let k=0;k<n;k++)CARS.push({L,len,u:(k+r()*.6)/n,sp:1.5+r()*1.3})})}
 const NC=CARS.length,carBody=new THREE.InstancedMesh(new THREE.BoxGeometry(.56,.2,.28),M(0xffffff,{roughness:.5}),NC),carTop=new THREE.InstancedMesh(new THREE.BoxGeometry(.3,.14,.24),M(0x1d2328,{roughness:.3}),NC),
  headL=new THREE.InstancedMesh(new THREE.BoxGeometry(.04,.06,.24),new THREE.MeshBasicMaterial({color:0xfff3c4}),NC),tailL=new THREE.InstancedMesh(new THREE.BoxGeometry(.04,.06,.24),new THREE.MeshBasicMaterial({color:0xff3b30}),NC);
 {const cc=[0xe5e7eb,0xdc2626,0x2563eb,0x111827,0xf59e0b,0x9ca3af,0x16a34a,0xf3f4f6],c=new THREE.Color();CARS.forEach((v,k)=>carBody.setColorAt(k,c.setHex(cc[k%cc.length])))}
 carBody.castShadow=true;scene.add(carBody,carTop,headL,tailL);
 const co=new THREE.Object3D();
 function traffic(dt){CARS.forEach((v,k)=>{v.u=(v.u+v.sp*dt/v.len)%1;const L=v.L,p=L.a+(L.b-L.a)*v.u,dir=Math.sign(L.b-L.a),x=L.ax==="z"?L.fix:p,z=L.ax==="z"?p:L.fix,ry=L.ax==="x"?(dir>0?0:Math.PI):(dir>0?-Math.PI/2:Math.PI/2),fx=Math.cos(ry),fz=-Math.sin(ry);
-  co.rotation.set(0,ry,0);co.position.set(x,.2,z);co.updateMatrix();carBody.setMatrixAt(k,co.matrix);co.position.set(x-fx*.04,.37,z-fz*.04);co.updateMatrix();carTop.setMatrixAt(k,co.matrix);
-  co.position.set(x+fx*.28,.2,z+fz*.28);co.updateMatrix();headL.setMatrixAt(k,co.matrix);co.position.set(x-fx*.28,.2,z-fz*.28);co.updateMatrix();tailL.setMatrixAt(k,co.matrix)});
+  co.rotation.set(0,ry,0);const hy=HGT(x,z);co.position.set(x,.2+hy,z);co.updateMatrix();carBody.setMatrixAt(k,co.matrix);co.position.set(x-fx*.04,.37+hy,z-fz*.04);co.updateMatrix();carTop.setMatrixAt(k,co.matrix);
+  co.position.set(x+fx*.28,.2+hy,z+fz*.28);co.updateMatrix();headL.setMatrixAt(k,co.matrix);co.position.set(x-fx*.28,.2+hy,z-fz*.28);co.updateMatrix();tailL.setMatrixAt(k,co.matrix)});
  [carBody,carTop,headL,tailL].forEach(m=>m.instanceMatrix.needsUpdate=true)}
 traffic(0);let lastT=0;
 
@@ -891,10 +896,10 @@ const selPlane=new THREE.Mesh(new THREE.PlaneGeometry(4.5,4.5),new THREE.MeshBas
 const watchT=Object.keys(D).filter(t=>!D[t].sh),WF=[];
 const WCOL=[0x2b2623,0x2b2623,0x5d5868,0x6e6680,0x7d7396,0x8a80aa,0x8e82c4,0x8b7cf6,0x9d86fb,0xb39dfc,0xc9b8fd,0xe2b24c];
 function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();for(let q=pickables.length-1;q>=0;q--)if(pickables[q].userData.t===t)pickables.splice(q,1)}
-  const WP=[[-20,-17],[17,-30],[27,3],[-27,10],[3,25]],cx=WP[j%5][0],cz=WP[j%5][1],dc=health(t),ph=phaseOf(dc),r=rng(t+"watch"),group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);
+  const WP=[[-30,-27],[26,-46],[42,2],[-42,14],[4,40]],cx=WP[j%5][0],cz=WP[j%5][1],dc=health(t),ph=phaseOf(dc),r=rng(t+"watch"),group=new THREE.Group();const gy=HGT(cx,cz);group.position.set(cx,gy,cz);scene.add(group);
   const H=[.6,1.6,2.2,2.6,2.9,3.2,3.6,4.2,4.9,5.6,6.3,7][ph],mat=M(WCOL[ph],ph>=6&&ph<=10?{roughness:.2,metalness:.5,flatShading:false}:{});let top=H,flames=[],sparks=null,smoke=null;
   const mk=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;group.add(o);return o};
-  mk(new THREE.CylinderGeometry(2,2.1,.2,24),M(0x4a4f56),0,.1,0);
+  mk(new THREE.CylinderGeometry(2,2.1,1.2,24),M(0x4a4f56),0,-.4,0);
   if(ph<=1){mk(new THREE.CylinderGeometry(.9,1.25,H,12,1,true),mat,0,H/2,0).material.side=THREE.DoubleSide;
     for(let q=0;q<22;q++){const f=new THREE.Mesh(flameG,r()<.5?fireM:fireM2);f.position.set((r()-.5)*2,.4+r()*H*.8,(r()-.5)*2);f.userData.ph=r()*6.28;f.userData.b=.8+r()*.8;group.add(f);flames.push(f)}}
   else{mk(new THREE.CylinderGeometry(.95,1.25,H,20),mat,0,H/2+.2,0);
@@ -905,7 +910,7 @@ function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();fo
   if(ph>=10){const N=40,pos=new Float32Array(N*3),seed=[];for(let q=0;q<N;q++)seed.push([(r()-.5)*3.6,(r()-.5)*3.6,r()]);const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
     sparks=new THREE.Points(g,new THREE.PointsMaterial({color:0xe9dcff,size:.22,transparent:true,opacity:.9,depthWrite:false}));sparks.userData.seed=seed;group.add(sparks)}
   group.traverse(o=>{if(o.isMesh){o.userData.t=t;o.userData.watch=1;pickables.push(o)}});
-  const f={t,cx,cz,dc,ph,sy:Math.max(.9,top-1.2),group,flames,sparks,smoke,watch:1};WF[j]=f;return f}
+  const f={t,cx,cz,dc,ph,sy:Math.max(.9,top-1.2),ly:Math.max(.9,top-1.2)+gy,group,flames,sparks,smoke,watch:1};WF[j]=f;return f}
 watchT.forEach((t,j)=>buildWatch(j,t));
 function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=status(f.dc)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=status(f.dc);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}).join("")}
 renderLabels();
@@ -949,7 +954,7 @@ function frame(now){requestAnimationFrame(frame);
     if(selG.visible){selPlane.material.opacity=.05+.03*Math.sin(T*3);edge.material.opacity=.4+.2*Math.sin(T*3)}}
   controls.update();composer.render();
   const b=wrap.getBoundingClientRect();
-  fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.sy+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
+  fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.ly+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
 window.FARM={select,img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
 
