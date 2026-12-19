@@ -203,6 +203,23 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .yr .r{text-align:right;font-variant-numeric:tabular-nums}.yr .r i{display:block;font-style:normal;font-size:14px;font-weight:600}.yr .r em{display:inline-block;margin-top:4px;font-style:normal;font-weight:500;color:#fff;border-radius:4px;padding:2px 6px;min-width:66px;text-align:right;font-size:13px}
 .yr svg{width:78px;height:30px;display:block}.yp .ft{display:flex;justify-content:flex-end;padding:12px 0 10px;border-top:1px solid #2c2f35}.yp .ft button{background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:#3b82f6;display:flex;align-items:center;gap:8px;cursor:pointer}
 .ftile .fs{display:block;font-size:14px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hudc{position:relative;min-width:0;background:linear-gradient(#1f2e23,#0f1a12);border:2px solid #3d6146;border-radius:16px;padding:7px 10px 8px 48px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 4px 0 #06100a}
+.hudc small{display:block;font-size:11px;font-weight:700;color:#9cc4a6}.hudc b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.coin{position:absolute;left:8px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0b3,#f5b81c 55%,#c4870a);box-shadow:inset 0 -3px 0 #a26a04,0 2px 5px rgba(0,0,0,.45);display:grid;place-items:center;color:#7a4b00;font-weight:900;font-size:16px}
+.coin.up{background:radial-gradient(circle at 35% 30%,#c9ffd9,#4ade80 55%,#16a34a);box-shadow:inset 0 -3px 0 #0f7a36,0 2px 5px rgba(0,0,0,.45);color:#063c1a}.coin.dn{background:radial-gradient(circle at 35% 30%,#ffd1d1,#f87171 55%,#dc2626);box-shadow:inset 0 -3px 0 #9f1c1c,0 2px 5px rgba(0,0,0,.45);color:#5a0b0b}
+.coin svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.coin.dn svg{rotate:180deg}
+.hudc.bump{animation:bump .5s cubic-bezier(.2,1.4,.3,1)}@keyframes bump{40%{transform:scale(1.07)}}
+.hudst{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#9cc4a6;margin-top:9px}.hudst i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}.hudst i.off{background:#f5b81c;box-shadow:0 0 8px #f5b81c}
+#fcoins{position:absolute;inset:0;pointer-events:none}
+.fcoin{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;will-change:transform}
+.fcoin span{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:11px;font-weight:800;color:#fff;background:rgba(10,30,16,.88);border:1.5px solid #f5b81c;border-radius:999px;padding:2px 7px 2px 2px;gap:4px;box-shadow:0 4px 12px rgba(0,0,0,.45);animation:bob 3.2s ease-in-out infinite;transition:transform .25s,opacity .25s}
+.fcoin.neg span{border-color:#f87171;background:rgba(40,10,10,.88)}.fcoin .coin{position:static;translate:none;width:18px;height:18px;font-size:10px;box-shadow:inset 0 -2px 0 #a26a04}
+.fcoin.pop span{transform:scale(1.4);opacity:0}
+@keyframes bob{50%{translate:0 -4px}}
+.flab.hid{display:none}
+.flycoin{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;z-index:90;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff0b3,#f5b81c 55%,#c4870a);box-shadow:inset 0 -2px 0 #a26a04,0 2px 4px rgba(0,0,0,.4)}
+.flycoin.neg{background:radial-gradient(circle at 35% 30%,#ffd1d1,#f87171 55%,#dc2626);box-shadow:inset 0 -2px 0 #9f1c1c}
 .fnote{font-size:12px;color:var(--fs);margin-top:14px;line-height:1.5}
 svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -214,8 +231,8 @@ svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;strok
     <div class="farm" id="farmv">
       <div class="fhead"><span class="flogo"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M3 21h18M5 21V7l6-3v17M11 21V9l8 3v9M8 9v.01M8 12v.01M8 15v.01M15 14v.01M15 17v.01"/></svg></span><b>STOCK CITY</b><button class="qbtn" data-help aria-label="What do the colors mean?" style="margin-left:auto;background:#0b1610;color:#4ade80">?</button></div>
       <div class="frow"><span class="fpill" style="color:#e8fff0">My portfolio · 9 buildings</span><button class="fpill" id="fhpill" style="font:inherit;font-size:12px;font-weight:600;cursor:pointer"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span id="fhtx">Add live prices</span></button><span class="fav"><i>EE</i><span>Eitan</span></span></div>
-      <div class="ftabs" role="tablist"><button data-v="farm" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>City</button><button data-v="list" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M4 19V9m6 10V5m6 14v-7m4 7H3"/></svg>Holdings</button><button data-v="ideas" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Ideas</button></div>
-      <div class="fstage"><div id="farmCanvas"></div><div id="flabels"></div>
+      <div class="hud"><div class="hudc" id="hudTot"><span class="coin">₪</span><small>Total money</small><b id="hudTotV">₪0</b></div><div class="hudc" id="hudDay"><span class="coin up" id="hudDayI"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span><small>Daily revenue</small><b id="hudDayV">₪0</b></div></div><div class="hudst" id="hudSt"></div>
+      <div class="fstage"><div id="farmCanvas"></div><div id="flabels"></div><div id="fcoins"></div>
         <div class="fmodes"><button data-m="3d" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button><button data-m="orbit" aria-pressed="false">Orbit</button><button data-m="2d" aria-pressed="false">2D map</button></div>
         <div class="flive"><i></i><span id="fliveTx"></span></div></div>
       <div class="yp" id="yport"></div>
@@ -556,7 +573,27 @@ $("isheet").addEventListener("click",e=>{if(e.target.id==="isheet"){e.currentTar
  el.addEventListener("touchend",e=>{if(y===null)return;const d=e.changedTouches[0].clientY-y;el.style.transition="";el.style.transform="";if(d>90){sh.classList.remove("on");sh.setAttribute("aria-hidden","true")}y=null})})();
 ideasRender();
 const pct1=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%";
-function farmSeason(){const H=Object.keys(D).filter(t=>D[t].sh);let val=0,day=0;H.forEach(t=>{const d=D[t];val+=d.sh*d.now;day+=d.sh*(d.now-d.fri)});
+function mkt(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;
+  const wd=g("weekday"),m=(+g("hour")%24)*60+ +g("minute"),wk=wd!=="Sat"&&wd!=="Sun",open=wk&&m>=570&&m<960,d=new Date(`${g("year")}-${g("month")}-${g("day")}T12:00:00Z`);
+  if(!wk||m<570)do{d.setUTCDate(d.getUTCDate()-1)}while(d.getUTCDay()===0||d.getUTCDay()===6);return{open,key:d.toISOString().slice(0,10),left:960-m}}
+const colKey=()=>"coins:"+mkt().key,getCol=()=>{try{return JSON.parse(localStorage.getItem(colKey())||"{}")}catch(e){return{}}};
+const HOLD=()=>Object.keys(D).filter(t=>D[t].sh),amtOf=t=>D[t].sh*(D[t].now-D[t].fri)*FX;
+window.COINSHOW=t=>{if(mkt().open||!D[t]||!D[t].sh)return false;return !(t in getCol())&&Math.abs(amtOf(t))>=.5};
+window.COINLIST=()=>HOLD().filter(t=>window.COINSHOW(t)).map(t=>{const a=amtOf(t);return{t,amt:a,txt:(a>=0?"+":"−")+"₪"+Math.round(Math.abs(a)).toLocaleString("en-US")}});
+let hudShown=null;
+function hudVals(){const col=getCol(),base=HOLD().reduce((a,t)=>a+D[t].sh*D[t].fri*FX,0),got=Object.values(col).reduce((a,v)=>a+v,0);return{tot:base+got,day:got}}
+function hudFmt(v,sign){return(sign?(v>=0?"+":"−"):(v<0?"−":""))+"₪"+Math.round(Math.abs(v)).toLocaleString("en-US")}
+function hud(anim){const v=hudVals(),m=mkt(),from=hudShown||v;hudShown=v;const dv=$("hudDayV"),tv=$("hudTotV"),ic=$("hudDayI");
+  const paint=(a,b)=>{tv.textContent=hudFmt(a);dv.textContent=hudFmt(b,1);dv.style.color=b>0?"#4ade80":b<0?"#f87171":"#e8fff0";ic.className="coin "+(b<0?"dn":"up")};
+  if(anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/700),e=1-Math.pow(1-k,3);paint(from.tot+(v.tot-from.tot)*e,from.day+(v.day-from.day)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}else paint(v.tot,v.day);
+  const left=window.COINLIST().length;$("hudSt").innerHTML=m.open?`<i></i>Market open · closes in ${Math.floor(m.left/60)}h ${m.left%60}m · collect after the close`:`<i class="off"></i>Market closed · ${left?`${left} to collect, tap the coins`:"all collected"}`}
+window.COLLECT=(t,el)=>{if(!window.COINSHOW(t))return;const a=amtOf(t),col=getCol();col[t]=a;try{localStorage.setItem(colKey(),JSON.stringify(col))}catch(e){}
+  const r=el.getBoundingClientRect(),dst=(a>=0?$("hudTot"):$("hudDay")).querySelector(".coin").getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,x1=dst.left+dst.width/2,y1=dst.top+dst.height/2;el.classList.add("pop");
+  const n=matchMedia("(prefers-reduced-motion:reduce)").matches?0:9;for(let k=0;k<n;k++){const c=document.createElement("div");c.className="flycoin"+(a<0?" neg":"");document.body.appendChild(c);const dx=(Math.random()-.5)*90,dy=-30-Math.random()*60;
+    c.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`},{transform:`translate(${x0+dx}px,${y0+dy}px) scale(1.1)`,offset:.35},{transform:`translate(${x1}px,${y1}px) scale(.7)`}],{duration:750+k*45,easing:"cubic-bezier(.5,0,.4,1)",delay:k*35}).onfinish=()=>c.remove()}
+  setTimeout(()=>{["hudTot","hudDay"].forEach(id=>{const h=$(id);h.classList.remove("bump");void h.offsetWidth;h.classList.add("bump")});hud(true);window.FARM&&window.FARM.coins&&window.FARM.coins();window.FARM&&window.FARM.labels&&window.FARM.labels()},n?820:0)};
+setInterval(()=>{const st=mkt().open;if(st!==window.__mo){window.__mo=st;window.FARM&&window.FARM.coins&&window.FARM.coins();window.FARM&&window.FARM.labels&&window.FARM.labels()}hud()},30000);window.__mo=mkt().open;
+function farmSeason(){if($("hudTotV"))hud();if(window.FARM&&window.FARM.coins)window.FARM.coins();const H=Object.keys(D).filter(t=>D[t].sh);let val=0,day=0;H.forEach(t=>{const d=D[t];val+=d.sh*d.now;day+=d.sh*(d.now-d.fri)});
   $("fliveTx").textContent=`Live · ${H.length} buildings · ${nis(val)}`;
   const now=Date.now(),key="ticks:"+new Date().toDateString();let TK={};try{TK=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
   H.forEach(t=>{const d=D[t];if(!d.live)return;const a=TK[t]=TK[t]||[];if(!a.length||now-a[a.length-1][0]>5000){a.push([now,d.now]);if(a.length>3000)a.shift()}});
@@ -914,7 +951,11 @@ function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();fo
   group.traverse(o=>{if(o.isMesh){o.userData.t=t;o.userData.watch=1;pickables.push(o)}});
   const f={t,cx,cz,dc,ph,sy:Math.max(.9,top-1.2),ly:Math.max(.9,top-1.2)+gy,group,flames,sparks,smoke,watch:1};WF[j]=f;return f}
 watchT.forEach((t,j)=>buildWatch(j,t));
-function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=status(f.dc)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=status(f.dc);const d=D[f.t],amt=d.sh*(d.now-d.fri);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}${window.FOCUS_T===f.t?" on":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span><em style="color:${amt<0?"#f87171":"#4ade80"}">${amt>=0?"+":""}${window.NIS(amt)}</em></button>`}).join("")}
+const coinsEl=document.getElementById("fcoins");let coinF=[];
+function renderCoins(){const L=window.COINLIST?window.COINLIST():[];coinF=L.map(c=>fields.find(f=>f.t===c.t));
+  coinsEl.innerHTML=L.map(c=>`<button class="fcoin${c.amt<0?" neg":""}" data-ct="${c.t}" aria-label="Collect ${c.t}"><span><i class="coin${c.amt<0?" dn":""}">₪</i>${c.txt}</span></button>`).join("")}
+coinsEl.addEventListener("click",e=>{const b=e.target.closest(".fcoin");if(b)window.COLLECT(b.dataset.ct,b)});
+function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=status(f.dc)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=status(f.dc);const d=D[f.t],amt=d.sh*(d.now-d.fri);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}${window.FOCUS_T===f.t?" on":""}${window.COINSHOW&&window.COINSHOW(f.t)?" hid":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span><em style="color:${amt<0?"#f87171":"#4ade80"}">${amt>=0?"+":""}${window.NIS(amt)}</em></button>`}).join("")}
 renderLabels();
 labels.addEventListener("click",e=>{const b=e.target.closest(".flab");if(!b)return;if(b.dataset.w)window.OPEN(b.dataset.t);else select(b.dataset.t)});
 /* camera */
@@ -956,9 +997,11 @@ function frame(now){requestAnimationFrame(frame);
     if(selG.visible){selPlane.material.opacity=.05+.03*Math.sin(T*3);edge.material.opacity=.4+.2*Math.sin(T*3)}}
   controls.update();composer.render();
   const b=wrap.getBoundingClientRect();
-  fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.ly+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
+  fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.ly+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)});
+  coinF.forEach((f,j)=>{const el=coinsEl.children[j];if(!f||!el)return;v3.set(f.cx,f.sy+2.4,f.cz).project(camera);el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
-window.FARM={select,labels:()=>renderLabels(),img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
+window.FARM={select,labels:()=>renderLabels(),coins:()=>renderCoins(),img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
+renderCoins();renderLabels();
 
 </script>
 </body>
