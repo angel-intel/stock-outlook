@@ -710,7 +710,7 @@ const road=M(0x3b4047);
 [-2.6,2.6].forEach(x=>add(new THREE.BoxGeometry(1.05,.04,22.4),road,x,.01,-.6,false,true));
 [0,5.2,-5.4].forEach(z=>add(new THREE.BoxGeometry(17.4,.04,1.05),road,0,.012,z,false,true));
 /* fields */
-const held=Object.keys(D).filter(t=>D[t].sh).sort((a,b)=>D[b].sh*D[b].now-D[a].sh*D[a].now).slice(0,9);
+const byRev=()=>Object.keys(D).filter(t=>D[t].sh).sort((a,b)=>window.REV(b)-window.REV(a)).slice(0,9);let held=byRev();const SOILS=[];
 const fields=[],pickables=[];
 const health=t=>{const d=D[t];return (d.now/d.fri-1)*100};
 const PH=[['Rubble', '#ef4444'], ['Burning ruin', '#f87171'], ['Condemned', '#fb923c'], ['Damaged', '#fbbf24'], ['Run-down', '#facc15'], ['Plain', '#94a3b8'], ['Steady', '#86efac'], ['Growing', '#4ade80'], ['Thriving', '#22c55e'], ['Spire hall', '#2dd4bf'], ['Bell tower', '#22d3ee'], ['Golden keep', '#fcd34d']];
@@ -837,7 +837,7 @@ function buildField(i,t,dc){
     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));smoke=new THREE.Points(g,new THREE.PointsMaterial({color:0x6b6b6b,size:.34,transparent:true,opacity:.45,depthWrite:false}));smoke.userData.seed=seed;group.add(smoke)}
   const f={t,cx,cz,dc,hp,ph,bld:1,sy:Math.max(.9,top-1.2),meshes:[],inst:[],crop:{n:"Phase "+(ph+1),sway:0},group,sparks,flames,smoke,fruitChance:()=>1};fields[i]=f;return f}
 held.forEach((t,i)=>{const col=i%3,row=Math.floor(i/3),cx=(col-1)*5.2,cz=-2.6+row*5.2;
-  const soil=add(new THREE.BoxGeometry(4.15,.22,4.15),M(0x4a4f56),cx,.11,cz,false,true);soil.userData.t=t;soil.userData.soil=1;pickables.push(soil);
+  const soil=add(new THREE.BoxGeometry(4.15,.22,4.15),M(0x4a4f56),cx,.11,cz,false,true);soil.userData.t=t;soil.userData.soil=1;pickables.push(soil);SOILS[i]=soil;
   buildField(i,t,health(t))});
 const dummy=new THREE.Object3D();
 function setPlants(f,grow,T){if(f.bld){const g=grow?Math.max(0,Math.min(1,grow({d:Math.hypot(f.cx,f.cz)}))):1,e=1-Math.pow(1-g,3);f.group.scale.set(1,Math.max(.001,e),1);return}const sw=f.crop.sway;f.inst.forEach((p,i)=>{const g=grow?Math.max(0,Math.min(1,grow(p))):1,e=1-Math.pow(1-g,3);
@@ -1003,7 +1003,7 @@ function frame(now){requestAnimationFrame(frame);
   fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.ly+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)});
   coinF.forEach((t,j)=>{const el=coinsEl.children[j],f=fields.find(x=>x.t===t);if(!f||!el)return;v3.set(f.cx,f.sy+2.4,f.cz).project(camera);el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
-window.FARM={select,labels:()=>renderLabels(),coins:()=>renderCoins(),img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,fst(f),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,fst(f),f.crop.n)}}};
+window.FARM={select,labels:()=>renderLabels(),coins:()=>renderCoins(),img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,fst(f),f.crop.n)}},rebuild(){if(demo)return;held=byRev();fields.forEach(f=>f&&f.group.removeFromParent());for(let q=pickables.length-1;q>=0;q--)if(pickables[q].userData.t&&!pickables[q].userData.soil&&!pickables[q].userData.watch)pickables.splice(q,1);fields.length=0;held.forEach((t,i)=>{SOILS[i].userData.t=t;const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,fst(f),f.crop.n)}}};
 renderCoins();renderLabels();
 
 </script>
