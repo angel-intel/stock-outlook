@@ -954,7 +954,7 @@ function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();fo
   const f={t,cx,cz,dc,ph,sy:Math.max(.9,top-1.2),ly:Math.max(.9,top-1.2)+gy,group,flames,sparks,smoke,watch:1};WF[j]=f;return f}
 watchT.forEach((t,j)=>buildWatch(j,t));
 const coinsEl=document.getElementById("fcoins");let coinF=[];
-function renderCoins(){const L=window.COINLIST?window.COINLIST():[];coinF=L.map(c=>fields.find(f=>f.t===c.t));
+function renderCoins(){const L=window.COINLIST?window.COINLIST():[];coinF=L.map(c=>c.t);
   coinsEl.innerHTML=L.map(c=>`<button class="fcoin${c.amt<0?" neg":""}" data-ct="${c.t}" aria-label="Collect ${c.t}"><span><i class="coin${c.amt<0?" dn":""}">₪</i>${c.txt}</span></button>`).join("")}
 coinsEl.addEventListener("click",e=>{const b=e.target.closest(".fcoin");if(b)window.COLLECT(b.dataset.ct,b)});
 function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=fst(f)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=fst(f);const d=D[f.t],amt=d.sh*(d.now-d.fri);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}${window.FOCUS_T===f.t?" on":""}${window.COINSHOW&&window.COINSHOW(f.t)?" hid":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span><em style="color:${amt<0?"#f87171":"#4ade80"}">${amt>=0?"+":""}${window.NIS(amt)}</em></button>`}).join("")}
@@ -1000,7 +1000,7 @@ function frame(now){requestAnimationFrame(frame);
   controls.update();composer.render();
   const b=wrap.getBoundingClientRect();
   fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.ly+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)});
-  coinF.forEach((f,j)=>{const el=coinsEl.children[j];if(!f||!el)return;v3.set(f.cx,f.sy+2.4,f.cz).project(camera);el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
+  coinF.forEach((t,j)=>{const el=coinsEl.children[j],f=fields.find(x=>x.t===t);if(!f||!el)return;v3.set(f.cx,f.sy+2.4,f.cz).project(camera);el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
 window.FARM={select,labels:()=>renderLabels(),coins:()=>renderCoins(),img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,fst(f),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,fst(f),f.crop.n)}}};
 renderCoins();renderLabels();
