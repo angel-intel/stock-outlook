@@ -576,6 +576,7 @@ const pct1=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%";
 function mkt(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;
   const wd=g("weekday"),m=(+g("hour")%24)*60+ +g("minute"),wk=wd!=="Sat"&&wd!=="Sun",open=wk&&m>=570&&m<960,d=new Date(`${g("year")}-${g("month")}-${g("day")}T12:00:00Z`);
   if(!wk||m<570)do{d.setUTCDate(d.getUTCDate()-1)}while(d.getUTCDay()===0||d.getUTCDay()===6);return{open,key:d.toISOString().slice(0,10),left:960-m}}
+if(location.hash==="#reset-coins"){try{Object.keys(localStorage).filter(k=>k.startsWith("coins:")).forEach(k=>localStorage.removeItem(k))}catch(e){}history.replaceState(null,"",location.pathname)}
 const colKey=()=>"coins:"+mkt().key,getCol=()=>{try{return JSON.parse(localStorage.getItem(colKey())||"{}")}catch(e){return{}}};
 const HOLD=()=>Object.keys(D).filter(t=>D[t].sh),amtOf=t=>D[t].sh*(D[t].now-D[t].fri)*FX;
 window.COINSHOW=t=>{if(mkt().open||!D[t]||!D[t].sh)return false;return !(t in getCol())&&Math.abs(amtOf(t))>=.5};
