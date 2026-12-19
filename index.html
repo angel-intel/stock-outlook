@@ -164,7 +164,8 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .flab.demo{border-style:dashed}
 .flab.thr{border-color:rgba(74,222,128,.55)}
 .flab.w{border-color:rgba(167,139,250,.7);background:rgba(30,20,50,.78)}.flab.w svg{width:11px;height:11px;stroke:#c4b5fd;fill:none;stroke-width:2.4}
-.flab.on{background:#4ade80;color:#052e16;border-color:#4ade80}.flab.on span{color:#052e16!important}
+.flab em{display:none;font-style:normal;font-weight:800;margin-left:4px;padding-left:6px;border-left:1px solid rgba(255,255,255,.25)}.flab.on em{display:inline}
+.flab.on{z-index:99999!important;background:rgba(5,13,8,.92);border-color:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.35);font-size:13px;padding:5px 9px}
 .fmodes{position:absolute;left:12px;bottom:12px;display:flex;background:rgba(11,22,16,.85);border:1px solid var(--fl);border-radius:999px;padding:3px}
 .fmodes button{font:inherit;font-size:12px;font-weight:600;color:var(--fs);background:none;border:0;border-radius:999px;padding:6px 10px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;transition:background .25s,color .25s}
 .fmodes button[aria-pressed=true]{background:#1b2a21;color:var(--ft)}
@@ -454,7 +455,7 @@ function setMode(md){if(md===mode)return;mode=md;$("tToday").setAttribute("aria-
   const b=$("sBody");b.classList.add("out");setTimeout(()=>{anim=true;draw();body();b.classList.remove("out")},180)}
 $("tToday").onclick=()=>setMode("today");$("tWeek").onclick=()=>setMode("week");
 
-window.OPEN=t=>open(t);
+window.OPEN=t=>open(t);window.NIS=v=>nis(v);
 function open(t){tk=t;B=build(t);header();body();window.scrollTo(0,0);
   $("stage").classList.add("on-stock");$("home").classList.add("pushed");const s=$("stock");s.setAttribute("aria-hidden","false");
   requestAnimationFrame(()=>{s.classList.add("open");ul();anim=true;geo=null;draw()})}
@@ -596,7 +597,7 @@ window.FARMUI={field(t,dc,st,crop){const el=$("ffield");
     <div class="f3"><div class="ftile"><small>Today</small><b style="color:${dc>=0?"#4ade80":"#f87171"}">${pct1(dc)}</b><span class="fs" style="color:${dc>=0?"#4ade80":"#f87171"}">${dc>=0?"+":""}${nis(d.sh*(d.now-d.fri))}</span></div><div class="ftile"><small>Total return</small><b style="color:${g>=0?"#4ade80":"#f87171"}">${pct1((d.now/d.avg-1)*100)}</b><span class="fs" style="color:${g>=0?"#4ade80":"#f87171"}">${g>=0?"+":""}${nis(g)}</span></div><div class="ftile"><small>Value</small><b>${nis(v)}</b></div></div>
   <div class="ftile" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Today's plan</small><span style="font-weight:800;color:${wc==="var(--sub)"?"#cfe9d8":wc}">${d.day.s.startsWith(w)?d.day.s:w+" · "+d.day.s}</span></div>
   <button class="fbtn" data-open="${t}"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>Open ${t}</button><div class="fimg"><label class="fbtn"><input type="file" accept="image/*" data-img="${t}" hidden><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>${bimg(t)?"Change image":"Add image"}</label>${bimg(t)?`<button class="fbtn del" data-imgdel="${t}">Remove</button>`:""}</div>`;
-  requestAnimationFrame(()=>{el.classList.remove("out");el.scrollIntoView({behavior:"smooth",block:"nearest"})})}};
+  requestAnimationFrame(()=>{el.classList.remove("out")})}};
 function setView(v){const farm=v==="farm";$("farmv").hidden=!farm;$("listv").hidden=farm;$("home").classList.toggle("farmmode",farm);
   document.querySelectorAll(".ftabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   if(v==="list")window.scrollTo({top:0});if(v==="ideas"){requestAnimationFrame(()=>$("ideas").scrollIntoView({behavior:"smooth",block:"start"}));document.querySelectorAll(".ftabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==="ideas"))}}
@@ -622,7 +623,7 @@ fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS").then(r=>r.js
    if(!r.ok){err=r.status;return}const q=await r.json();if(!q||!q.c||!q.pc)return;const d=D[t];d.now=q.c;d.fri=q.pc;d.pm=(q.c/q.pc-1)*100;d.live=1;ok++;
    if(Math.abs(d.pm-(FH.last[t]??99))>.3){big=true;FH.last[t]=d.pm}}catch(e){err=err||"net"}}));
   if(ok){const n=new Date();msg("Live · "+String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"));
-   home();farmSeason();if(big&&window.FARM&&window.FARM.rebuild)window.FARM.rebuild();
+   home();farmSeason();if(big&&window.FARM&&window.FARM.rebuild)window.FARM.rebuild();else if(window.FARM&&window.FARM.labels)window.FARM.labels();
    if($("stock").classList.contains("open")){B=build(tk);header();geo=null;draw()}}
   else msg(err===401||err===403?"Key not accepted":err===429?"Too many requests, waiting":"Can't reach Finnhub")}
  function startLive(){clearInterval(FH.timer);if(!FH.key)return;msg("Connecting…");live();FH.timer=setInterval(live,15000)}
@@ -913,7 +914,7 @@ function buildWatch(j,t){const old=WF[j];if(old){old.group.removeFromParent();fo
   group.traverse(o=>{if(o.isMesh){o.userData.t=t;o.userData.watch=1;pickables.push(o)}});
   const f={t,cx,cz,dc,ph,sy:Math.max(.9,top-1.2),ly:Math.max(.9,top-1.2)+gy,group,flames,sparks,smoke,watch:1};WF[j]=f;return f}
 watchT.forEach((t,j)=>buildWatch(j,t));
-function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=status(f.dc)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=status(f.dc);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}).join("")}
+function renderLabels(){labels.innerHTML=fields.concat(WF).map(f=>{if(f.watch){const c=status(f.dc)[1];return `<button class="flab w" data-t="${f.t}" data-w="1"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span></button>`}const[st,c]=status(f.dc);const d=D[f.t],amt=d.sh*(d.now-d.fri);return `<button class="flab${f.dc>=2?" thr":""}${demo?" demo":""}${window.FOCUS_T===f.t?" on":""}" data-t="${f.t}"><i style="background:${c}"></i>${f.t}<span style="color:${f.dc<0?"#f87171":c}">${f.dc>=0?"+":"−"}${Math.abs(f.dc).toFixed(1)}%</span><em style="color:${amt<0?"#f87171":"#4ade80"}">${amt>=0?"+":""}${window.NIS(amt)}</em></button>`}).join("")}
 renderLabels();
 labels.addEventListener("click",e=>{const b=e.target.closest(".flab");if(!b)return;if(b.dataset.w)window.OPEN(b.dataset.t);else select(b.dataset.t)});
 /* camera */
@@ -932,7 +933,7 @@ renderer.domElement.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY
 renderer.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=renderer.domElement.getBoundingClientRect();
   ptr.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(pickables)[0];
   if(hit&&hit.object.userData.watch)window.OPEN(hit.object.userData.t);else if(hit)select(hit.object.userData.t);else select(null)});
-function select(t){
+function select(t){window.FOCUS_T=t||null;
   document.querySelectorAll(".flab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   const f=fields.find(x=>x.t===t);focus=f||null;
   if(f){selG.visible=true;selG.position.set(f.cx,0,f.cz);controls.autoRotate=false;fly(presetFor(mode,f));window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}
@@ -957,7 +958,7 @@ function frame(now){requestAnimationFrame(frame);
   const b=wrap.getBoundingClientRect();
   fields.concat(WF).forEach((f,i)=>{v3.set(f.cx,f.watch?f.ly+.4:f.bld?f.sy+1.7:1.4,f.cz).project(camera);const el=labels.children[i];if(!el)return;el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px) translate(-50%,-100%)`;el.style.opacity=v3.z<1?1:0;el.style.zIndex=Math.round((1-v3.z)*1e4)})}
 requestAnimationFrame(frame);
-window.FARM={select,img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
+window.FARM={select,labels:()=>renderLabels(),img(t){const i=held.indexOf(t);if(i<0)return;const f=buildField(i,t,health(t));setPlants(f,null,0);if(focus&&focus.t===t){focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}},rebuild(){if(demo)return;held.forEach((t,i)=>{const f=buildField(i,t,health(t));setPlants(f,null,0)});watchT.forEach((t,j)=>buildWatch(j,t));renderLabels();if(focus){const f=fields.find(x=>x.t===focus.t);focus=f;window.FARMUI.field(f.t,f.dc,status(f.dc),f.crop.n)}}};
 
 </script>
 </body>
