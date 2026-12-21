@@ -1125,7 +1125,7 @@ const nearHouse=f=>({x:f.cx,z:f.cz,y:3,dist:19,yaw:f.ry?1.24:.33,el:.36});
  el.addEventListener("pointerdown",e=>{if(WORLD!=="sub")return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const t=two();pd=t.d;pa=t.a;py=t.y}});
  el.addEventListener("pointermove",e=>{if(WORLD!=="sub"||!P.has(e.pointerId))return;const p=P.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(P.size===1){const s=2*Math.tan(camera.fov*Math.PI/360)*SV.dist/H,c=Math.cos(SV.yaw),n=Math.sin(SV.yaw),v=dy*s/Math.max(.35,Math.sin(SV.el));CG.x=lim(CG.x-dx*s*c-v*n,-42,46);CG.z=lim(CG.z+dx*s*n-v*c,-42,46);CFREE=true}
-  else if(P.size===2){const t=two();if(pd){CG.dist=lim(CG.dist*pd/t.d,8,150);let da=t.a-pa;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;CG.yaw-=da;CG.el=lim(CG.el+(t.y-py)*.005,.12,1.45);CFREE=true}pd=t.d;pa=t.a;py=t.y}});
+  else if(P.size===2){const t=two();if(pd){CG.dist=lim(CG.dist*pd/t.d,8,150);let da=t.a-pa;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;CG.yaw+=da;CG.el=lim(CG.el+(t.y-py)*.005,.12,1.45);CFREE=true}pd=t.d;pa=t.a;py=t.y}});
  ["pointerup","pointercancel","pointerleave"].forEach(k=>el.addEventListener(k,e=>{P.delete(e.pointerId);pd=0}));
  el.addEventListener("wheel",e=>{if(WORLD!=="sub")return;e.preventDefault();CFREE=true;if(e.shiftKey)CG.yaw+=e.deltaY*.003;else CG.dist=lim(CG.dist*(1+e.deltaY*(e.ctrlKey?.01:.0015)),8,150)},{passive:false})}
 /* loop */
