@@ -943,7 +943,7 @@ held.forEach((t,i)=>{const col=i%3,row=Math.floor(i/3),cx=(col-1)*5.2,cz=-2.6+ro
   const soil=add(new THREE.BoxGeometry(4.15,.22,4.15),M(0x4a4f56),cx,.11,cz,false,true);soil.userData.t=t;soil.userData.soil=1;pickables.push(soil);SOILS[i]=soil;
   buildField(i,t,health(t))});
 const dummy=new THREE.Object3D();
-function setPlants(f,grow,T){if(f.bld){const g=grow?Math.max(0,Math.min(1,grow({d:Math.hypot(f.cx,f.cz)}))):1,e=1-Math.pow(1-g,3);f.group.scale.set(1,Math.max(.001,e),1);return}const sw=f.crop.sway;f.inst.forEach((p,i)=>{const g=grow?Math.max(0,Math.min(1,grow(p))):1,e=1-Math.pow(1-g,3);
+function setPlants(f,grow,T){if(f.bld){const g=grow?Math.max(0,Math.min(1,grow({d:Math.min(20,Math.hypot(f.cx,f.cz))}))):1,e=1-Math.pow(1-g,3);f.group.scale.set(1,Math.max(.001,e),1);return}const sw=f.crop.sway;f.inst.forEach((p,i)=>{const g=grow?Math.max(0,Math.min(1,grow(p))):1,e=1-Math.pow(1-g,3);
   const w=sw&&!reduce?Math.sin(T*1.7+p.x*.7+p.z*.3)*.045*sw*(p.h<-.6?.2:1):0,sc=Math.max(.001,p.s*e);
   dummy.position.set(p.x,.24,p.z);dummy.rotation.set(p.tx+w,p.ry,p.tz+w*.6);dummy.scale.set(sc,sc,sc);dummy.updateMatrix();
   f.meshes.forEach(m=>{if(m.userData.k==="fruit"||m.userData.k==="bloom"){if(p.fr>f.fruitChance(p.h)){dummy.scale.set(.001,.001,.001);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);dummy.scale.set(sc,sc,sc);dummy.updateMatrix();return}}m.setMatrixAt(i,dummy.matrix)})});
