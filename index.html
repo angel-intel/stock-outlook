@@ -626,8 +626,8 @@ function scanDraw(cv,dc){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devic
 function bimg(t){try{return localStorage.getItem("bimg:"+t)}catch(e){return null}}
 window.BIMG=bimg;
 document.addEventListener("change",async e=>{const inp=e.target.closest("[data-img]");if(!inp||!inp.files[0])return;const t=inp.dataset.img;
-  try{const url=URL.createObjectURL(inp.files[0]),im=new Image();im.src=url;await im.decode();const S=256,cv=document.createElement("canvas");cv.width=cv.height=S;const g=cv.getContext("2d"),k=Math.min(S/im.width,S/im.height),w=im.width*k,h=im.height*k;
-   g.drawImage(im,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(url);localStorage.setItem("bimg:"+t,cv.toDataURL("image/png"))}catch(err){return}
+  try{const url=URL.createObjectURL(inp.files[0]),im=new Image();im.src=url;await im.decode();let done=false;for(const S of [640,256]){if(done)break;const cv=document.createElement("canvas");cv.width=cv.height=S;const g=cv.getContext("2d"),k=Math.min(S/im.width,S/im.height),w=im.width*k,h=im.height*k;
+   g.drawImage(im,(S-w)/2,(S-h)/2,w,h);try{localStorage.setItem("bimg:"+t,cv.toDataURL("image/png"));done=true}catch(err){}}URL.revokeObjectURL(url);if(!done)return}catch(err){return}
   window.FARM&&window.FARM.img(t)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-imgdel]");if(!b)return;const t=b.dataset.imgdel;try{localStorage.removeItem("bimg:"+t)}catch(err){}window.FARM&&window.FARM.img(t)});
 window.FARMUI={field(t,dc,st,crop){const el=$("ffield");
@@ -847,7 +847,7 @@ const LVC=l=>["#f87171","#f87171","#fbbf24","#fbbf24","#86efac","#86efac","#4ade
 const levelOf=t=>{const x=window.REV(t)/revMax();return Math.max(1,Math.min(9,Math.round((x+1)/2*8)+1))};
 const HS=6.4/21.2,SUBPOS=i=>[i*6.4,-5.4,0],HOOD={wait:null,geo:null},SIGNT={};
 async function loadHood(){
-  const res=await fetch("neighborhood.bin?v=2");if(!res.ok)throw new Error(res.status);const zip=await res.arrayBuffer();let raw;
+  const res=await fetch("neighborhood.bin?v=4");if(!res.ok)throw new Error(res.status);const zip=await res.arrayBuffer();let raw;
   if(new Uint8Array(zip)[0]!==0x1f)raw=zip;else if(window.DecompressionStream)raw=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   else raw=(await import("https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js")).gunzipSync(new Uint8Array(zip)).slice().buffer;
   const n=new DataView(raw).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,n))),B=4+n;
@@ -920,15 +920,17 @@ function buildSuburb(){if(subBuilt)return;subBuilt=true;const R=new THREE.Group(
   const {g,lo,S}=HOOD.geo.red,A={},o=new THREE.Object3D(),loc=new THREE.Matrix4().compose(new THREE.Vector3(...lo),new THREE.Quaternion(),new THREE.Vector3(S,S,S));
   HOOD.J.inst.forEach(q=>{const k=Math.abs(q[0])>105?(q[0]>0?"e":"w"):(q[1]>63?"b":"a")+(q[0]>0);(A[k]=A[k]||[]).push(q)});
   for(const k in A){const m=new THREE.InstancedMesh(g,HOOD.mats,A[k].length);A[k].forEach(([x,z,ry],n)=>{o.position.set(x,0,z);o.rotation.set(0,ry*Math.PI/180,0);o.updateMatrix();m.setMatrixAt(n,o.matrix.multiply(loc))});m.castShadow=m.receiveShadow=true;m.customDepthMaterial=HOOD.depth;m.computeBoundingSphere();R.add(m)}}
-/* the empty gray signs carry the stock's name, or its own picture */
-function signTex(t){const url=window.BIMG(t)||"",old=SIGNT[t];if(old&&old.url===url)return old.tex;if(old)old.tex.dispose();const c=document.createElement("canvas");c.width=768;c.height=512;const g=c.getContext("2d"),tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const bg=()=>{g.fillStyle="#3b4048";g.fillRect(0,0,768,512)};bg();g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.font="900 230px Inter,system-ui,sans-serif";g.fillText(t,384,270,690);
-  if(url){const im=new Image();im.onload=()=>{bg();const k=Math.min(700/im.width,450/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,384-w/2,256-h/2,w,h);tex.needsUpdate=true};im.src=url}SIGNT[t]={url,tex};return tex}
+/* a billboard behind every house carries the stock's own picture, or its name when there is none */
+function signTex(t){const url=window.BIMG(t)||"",old=SIGNT[t];if(old&&old.url===url)return old.tex;if(old)old.tex.dispose();const c=document.createElement("canvas");c.width=1200;c.height=800;const g=c.getContext("2d"),tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  const bg=()=>{g.fillStyle="#3b4048";g.fillRect(0,0,1200,800)};bg();if(!url){g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.font="900 380px Inter,system-ui,sans-serif";g.fillText(t,600,420,1080)}
+  else{const im=new Image();im.onload=()=>{const w=im.width,h=im.height,q=document.createElement("canvas");q.width=w;q.height=h;const y=q.getContext("2d");y.drawImage(im,0,0);const d=y.getImageData(0,0,w,h).data;let a=w,b=h,e=-1,f=-1;/* the empty edges are left out, so the picture fills the sign */for(let k=0;k<h;k++)for(let l=0;l<w;l++)if(d[(k*w+l)*4+3]>12){if(l<a)a=l;if(l>e)e=l;if(k<b)b=k;if(k>f)f=k}if(e<0){a=b=0;e=w-1;f=h-1}
+      const W=e-a+1,H=f-b+1,s=Math.min(1140/W,740/H);bg();g.imageSmoothingQuality="high";g.drawImage(im,a,b,W,H,600-W*s/2,400-H*s/2,W*s,H*s);tex.needsUpdate=true};im.src=url}SIGNT[t]={url,tex};return tex}
 function buildHouse(i,t,dc){
   const old=fields[i];if(old){old.group.removeFromParent();for(let q=pickables.length-1;q>=0;q--)if(pickables[q].userData.t===t&&!pickables[q].userData.soil&&!pickables[q].userData.watch)pickables.splice(q,1)}
   const [cx,cz]=SUBPOS(i),lv=levelOf(t),group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);let top=2;
   if(HOOD.geo){const h=10-lv,b=new THREE.Group();b.scale.setScalar(HS);group.add(b);b.add(hoodMesh("h"+h));top=HOOD.J.tops[h-1]*HS;
-    const s=HOOD.J.signs[h-1];if(s){const m=new THREE.Mesh(new THREE.BoxGeometry(s[3],s[4],.1),[0,1,2,3,4,5].map(k=>new THREE.MeshLambertMaterial(k===4?{map:signTex(t),emissive:0xffffff,emissiveMap:signTex(t),emissiveIntensity:.35}:{color:0x3b4048})));m.position.set(s[0],s[1],s[2]);b.add(m)}
+    const [mx,bk]=HOOD.J.back[h-1],bw=16.5,bh=11,by=top/HS+.5,z=Math.max(-10,bk-.9),box=(w,h2,d,m,x,y,zz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h2,d),m);o.position.set(x,y,zz);o.castShadow=o.receiveShadow=true;b.add(o);return o},dk=new THREE.MeshLambertMaterial({color:0x23262e}),pic=new THREE.MeshLambertMaterial({color:0x9a9a9a,map:signTex(t),emissive:0xffffff,emissiveMap:signTex(t),emissiveIntensity:.55});
+    for(const x of [-5,5])box(.5,by+1,.5,dk,mx+x,(by+1)/2,z-.3);box(bw+.7,bh+.7,.3,dk,mx,by+bh/2,z-.05);box(bw,bh,.5,[dk,dk,dk,dk,pic,pic],mx,by+bh/2,z);top=(by+bh+.4)*HS;
     group.traverse(o=>{if(o.isMesh){o.userData.t=t;pickables.push(o)}});renderer.shadowMap.needsUpdate=true}
   const f={t,cx,cz,dc,hp:Math.max(-1,Math.min(1,dc/10)),ph:Math.min(11,Math.floor((lv-1)*12/9)),lv,bld:1,sy:Math.max(.9,top-1.2),meshes:[],inst:[],crop:{n:"Level "+lv+" of 9",sway:0},group,sparks:null,flames:[],smoke:null,fruitChance:()=>1};fields[i]=f;return f}
 /* golden daylight over the neighborhood; its shadows are drawn once, for all of it, in a box fitted to it */
@@ -1065,8 +1067,8 @@ labels.addEventListener("click",e=>{const b=e.target.closest(".flab");if(!b)retu
 /* camera */
 let W=1,H=1,baseDist=50,focus=null,mode="3d";const tgt=new THREE.Vector3(0,0,-.3),dir=new THREE.Vector3(1,.62,1.25).normalize();
 let tween=null;
-let railX=0,railT=0;const RAILMAX=8*6.4;const SV={dist:18.6,el:.363,yaw:0};
-function presetFor(m,f){if(WORLD==="sub"){const x=f?f.cx:railX;const cx=Math.cos(SV.el)*SV.dist;return{t:new THREE.Vector3(x,1.4,-5.4),p:new THREE.Vector3(x+Math.sin(SV.yaw)*cx,1.4+Math.sin(SV.el)*SV.dist,-5.4+Math.cos(SV.yaw)*cx)}}if(f){const c=new THREE.Vector3(f.cx,f.sy?f.sy*.45:0,f.cz);return{t:c,p:c.clone().addScaledVector(dir,25)}}
+let railX=0,railT=0;const RAILMAX=8*6.4;const SV={dist:20,el:.363,yaw:0};
+function presetFor(m,f){if(WORLD==="sub"){const x=f?f.cx:railX;const cx=Math.cos(SV.el)*SV.dist;return{t:new THREE.Vector3(x,2.5,-5.4),p:new THREE.Vector3(x+Math.sin(SV.yaw)*cx,2.5+Math.sin(SV.el)*SV.dist,-5.4+Math.cos(SV.yaw)*cx)}}if(f){const c=new THREE.Vector3(f.cx,f.sy?f.sy*.45:0,f.cz);return{t:c,p:c.clone().addScaledVector(dir,25)}}
   if(m==="2d")return{t:tgt.clone(),p:tgt.clone().add(new THREE.Vector3(0,baseDist*.92,.01))};return{t:tgt.clone(),p:tgt.clone().addScaledVector(dir,baseDist)}}
 function fly(to,ms=1100){if(reduce)ms=1;tween={fp:camera.position.clone(),ft:controls.target.clone(),tp:to.p,tt:to.t,t0:performance.now(),ms}}
 function resize(){W=wrap.clientWidth;H=wrap.clientHeight;if(!W||!H)return;renderer.setSize(W,H);composer.setSize(W,H);bloom.setSize(W/2,H/2);camera.aspect=W/H;camera.updateProjectionMatrix();
@@ -1086,7 +1088,7 @@ function select(t){window.FOCUS_T=t||null;
   else{selG.visible=false;if(WORLD!=="sub")fly(presetFor(mode));controls.autoRotate=mode==="orbit";window.FARMUI.field(null)}}
 document.querySelectorAll(".fmodes button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll(".fmodes button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   controls.autoRotate=mode==="orbit"&&!focus;controls.maxPolarAngle=mode==="2d"?.02:1.3;if(mode!=="2d")controls.maxPolarAngle=1.3;fly(presetFor(mode,mode==="2d"?null:focus));if(mode==="2d"){focus=null;selG.visible=false;window.FARMUI.field(null);document.querySelectorAll(".flab").forEach(x=>x.classList.remove("on"))}});
-function subCam(){const cx=Math.cos(SV.el)*SV.dist,y=Math.sin(SV.el)*SV.dist;camera.position.set(railX+Math.sin(SV.yaw)*cx,1.4+y,-5.4+Math.cos(SV.yaw)*cx);camera.lookAt(railX,1.4,-5.4)}
+function subCam(){const cx=Math.cos(SV.el)*SV.dist,y=Math.sin(SV.el)*SV.dist;camera.position.set(railX+Math.sin(SV.yaw)*cx,2.5+y,-5.4+Math.cos(SV.yaw)*cx);camera.lookAt(railX,2.5,-5.4)}
 {const el=renderer.domElement,P=new Map();let pd=0,pa=0;const two=()=>{const [a,b]=[...P.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y),a:Math.atan2(b.y-a.y,b.x-a.x)}};
  el.addEventListener("pointerdown",e=>{if(WORLD!=="sub")return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const t=two();pd=t.d;pa=t.a}});
  el.addEventListener("pointermove",e=>{if(WORLD!=="sub"||!P.has(e.pointerId))return;const p=P.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
